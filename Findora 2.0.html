@@ -1,0 +1,3227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Findora — Campus Lost &amp; Found | ITM Gwalior</title>
+<meta name="description" content="Findora — Find It. Verify It. Return It. Smart lost and found for ITM Gwalior, Sithouli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   FINDORA — PREMIUM UI REDESIGN
+   Only presentation changed. All IDs, data-attrs, classes
+   referenced by JS are preserved exactly.
+   ========================================================= */
+
+/* ---------- Tokens ---------- */
+:root{
+  /* Core palette */
+  --navy-950:#050a1e;
+  --navy-900:#080f28;
+  --navy-800:#0d1636;
+  --navy-700:#141e4a;
+  --navy-600:#1b2857;
+
+  --blue:#2563eb;
+  --blue-bright:#3b82f6;
+  --blue-light:#60a5fa;
+  --blue-soft:#e6eeff;
+  --blue-glow:rgba(59,130,246,.4);
+
+  --violet:#7c3aed;
+  --violet-bright:#8b5cf6;
+  --violet-light:#a78bfa;
+  --violet-soft:#f0e9ff;
+
+  --ok:#10b981;
+  --ok-soft:#e6f9f1;
+  --warn:#f59e0b;
+  --warn-soft:#fff7e6;
+  --danger:#ef4444;
+  --danger-soft:#ffeaec;
+
+  /* Neutrals */
+  --ink:#0b1226;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --line:#e5e9f2;
+  --line-strong:#d5dcec;
+  --bg:#f5f7fc;
+  --bg-soft:#fafbff;
+  --card:#ffffff;
+
+  /* Effects */
+  --radius-xl:22px;
+  --radius:16px;
+  --radius-sm:11px;
+  --shadow-xs:0 1px 2px rgba(15,23,42,.04);
+  --shadow-sm:0 4px 12px -4px rgba(15,23,42,.08), 0 2px 4px rgba(15,23,42,.03);
+  --shadow:0 20px 48px -24px rgba(15,23,42,.35), 0 6px 16px -8px rgba(15,23,42,.08);
+  --shadow-lg:0 32px 72px -32px rgba(15,23,42,.45), 0 10px 24px -12px rgba(15,23,42,.1);
+  --shadow-blue:0 18px 40px -20px rgba(37,99,235,.55);
+  --shadow-violet:0 18px 40px -20px rgba(124,58,237,.55);
+
+  --sidebar-w:280px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(124,58,237,.06), transparent 60%),
+    radial-gradient(1000px 500px at -10% 20%, rgba(37,99,235,.05), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.55;
+  letter-spacing:-0.005em;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+}
+button{font-family:inherit;letter-spacing:inherit}
+a{color:var(--blue);text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:rgba(124,58,237,.18);color:var(--ink)}
+
+/* Scrollbars */
+*{scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.3) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(100,116,139,.28);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(100,116,139,.45)}
+
+/* ---------- Loader ---------- */
+.app-loader{
+  position:fixed;inset:0;z-index:9999;
+  background:
+    radial-gradient(900px 500px at 20% 0%, rgba(124,58,237,.55), transparent 55%),
+    radial-gradient(900px 500px at 100% 100%, rgba(37,99,235,.5), transparent 60%),
+    linear-gradient(135deg,#050a1e 0%,#0d1636 50%,#1a0f3d 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:22px;color:#fff;transition:opacity .4s ease,visibility .4s ease;
+}
+.app-loader.hide{opacity:0;visibility:hidden}
+.app-loader p{font-weight:600;letter-spacing:.6px;opacity:.9;font-size:.9rem}
+.spinner{
+  width:52px;height:52px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.15);
+  border-top-color:#60a5fa;
+  border-right-color:#a78bfa;
+  animation:spin .9s cubic-bezier(.5,.15,.5,.85) infinite;
+  box-shadow:0 0 40px rgba(96,165,250,.35);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Layout ---------- */
+.app-shell{display:flex;min-height:100vh}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  position:fixed;inset:0 auto 0 0;
+  width:var(--sidebar-w);
+  background:
+    radial-gradient(500px 320px at 20% 0%, rgba(124,58,237,.18), transparent 70%),
+    radial-gradient(400px 300px at 100% 100%, rgba(37,99,235,.15), transparent 70%),
+    linear-gradient(180deg,#050a1e 0%,#0a1330 55%,#150d3d 100%);
+  color:#c9d4ec;
+  display:flex;flex-direction:column;
+  padding:22px 16px 20px;
+  z-index:60;
+  border-right:1px solid rgba(255,255,255,.05);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+}
+.brand{display:flex;gap:13px;align-items:center;padding:4px 8px 24px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:14px}
+.brand-mark{
+  width:48px;height:48px;flex:0 0 auto;
+  border-radius:14px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,.4), transparent 55%),
+    linear-gradient(135deg,#3b82f6 0%,#7c3aed 100%);
+  display:grid;place-items:center;font-size:23px;
+  box-shadow:
+    0 12px 26px -8px rgba(124,58,237,.85),
+    inset 0 1px 0 rgba(255,255,255,.3);
+  position:relative;
+}
+.brand-mark::after{
+  content:'';position:absolute;inset:-3px;border-radius:17px;
+  background:linear-gradient(135deg,rgba(59,130,246,.4),rgba(124,58,237,.4));
+  filter:blur(9px);z-index:-1;opacity:.7;
+}
+.brand h1{font-size:1.06rem;color:#fff;font-weight:800;letter-spacing:.1px;line-height:1.15}
+.brand span{font-size:.66rem;color:#8ea2c8;letter-spacing:.9px;text-transform:uppercase;display:block;margin-top:3px;font-weight:600}
+
+.nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto;padding:4px 2px 4px 0}
+.nav::-webkit-scrollbar{width:5px}
+.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:9px}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  width:100%;padding:10px 12px;
+  background:transparent;border:0;border-radius:12px;
+  color:#a8b5d4;font-size:.865rem;font-weight:500;
+  cursor:pointer;text-align:left;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+  position:relative;
+}
+.nav-item .ico{
+  font-size:1.05rem;width:26px;height:26px;flex:0 0 auto;
+  display:grid;place-items:center;border-radius:8px;
+  background:rgba(255,255,255,.05);
+  transition:background .2s ease,transform .2s ease;
+}
+.nav-item:hover{
+  background:rgba(255,255,255,.06);
+  color:#eaf0ff;
+  transform:translateX(2px);
+}
+.nav-item:hover .ico{background:rgba(255,255,255,.12);transform:scale(1.05)}
+.nav-item.active{
+  background:linear-gradient(90deg,rgba(59,130,246,.95) 0%,rgba(124,58,237,.88) 100%);
+  color:#fff;
+  font-weight:600;
+  box-shadow:
+    0 12px 24px -12px rgba(124,58,237,.9),
+    0 4px 10px -6px rgba(59,130,246,.7),
+    inset 0 1px 0 rgba(255,255,255,.2);
+}
+.nav-item.active .ico{background:rgba(255,255,255,.22)}
+.nav-item.active::before{
+  content:'';position:absolute;left:-16px;top:50%;transform:translateY(-50%);
+  width:3px;height:22px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,#60a5fa,#a78bfa);
+  box-shadow:0 0 12px rgba(167,139,250,.9);
+}
+.nav-item .pill{
+  margin-left:auto;background:rgba(255,255,255,.16);
+  color:#fff;font-size:.66rem;font-weight:700;
+  padding:2px 8px;border-radius:99px;
+  letter-spacing:.3px;
+}
+.nav-item.active .pill{background:rgba(255,255,255,.3)}
+.nav-sep{
+  font-size:.64rem;letter-spacing:1.6px;text-transform:uppercase;
+  color:#5e6f95;padding:18px 14px 8px;font-weight:700;
+}
+.sidebar-foot{padding-top:16px;border-top:1px solid rgba(255,255,255,.08);margin-top:12px}
+.tiny{font-size:.66rem;color:#6f80a5;margin-top:10px;text-align:center;line-height:1.5}
+
+.main{flex:1;min-width:0;margin-left:var(--sidebar-w);display:flex;flex-direction:column}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:14px;
+  padding:14px 28px;
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(229,233,242,.9);
+}
+.topbar-title{font-weight:700;font-size:1.05rem;letter-spacing:-.02em;color:var(--ink)}
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:10px;position:relative}
+.icon-btn{
+  position:relative;
+  width:42px;height:42px;border-radius:12px;
+  border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;cursor:pointer;font-size:1.05rem;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
+  color:var(--ink-2);
+}
+.icon-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:var(--shadow-sm);
+  border-color:#c9d3e5;
+  background:#fafbff;
+}
+.menu-btn{display:none}
+.badge{
+  position:absolute;top:-6px;right:-6px;
+  min-width:20px;height:20px;padding:0 5px;
+  background:linear-gradient(135deg,#ef4444,#e11d48);
+  color:#fff;font-size:.64rem;font-weight:800;
+  border-radius:99px;display:grid;place-items:center;
+  border:2px solid #fff;
+  box-shadow:0 3px 8px -2px rgba(239,68,68,.5);
+}
+.badge.hidden{display:none}
+
+/* ---------- Notifications ---------- */
+.notif-panel{
+  position:absolute;top:54px;right:0;
+  width:340px;max-width:calc(100vw - 30px);
+  background:#fff;border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:var(--shadow-lg);
+  padding:8px;display:none;z-index:80;
+  max-height:72vh;overflow:auto;
+}
+.notif-panel.open{display:block;animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.notif-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.notif-head strong{font-size:.86rem;font-weight:700}
+.notif{display:flex;gap:11px;padding:11px 12px;border-radius:12px;align-items:flex-start;transition:background .15s ease}
+.notif:hover{background:#fafbff}
+.notif.unread{background:linear-gradient(90deg,rgba(59,130,246,.08),rgba(124,58,237,.04))}
+.notif p{font-size:.81rem;color:var(--ink-2);line-height:1.45}
+.notif small{font-size:.67rem;color:var(--muted);margin-top:2px;display:block}
+.notif-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:0 0 auto;background:var(--blue-bright);box-shadow:0 0 6px rgba(59,130,246,.6)}
+.notif-dot.success{background:var(--ok);box-shadow:0 0 6px rgba(16,185,129,.6)}
+.notif-dot.warn{background:var(--warn);box-shadow:0 0 6px rgba(245,158,11,.6)}
+.notif-dot.error{background:var(--danger);box-shadow:0 0 6px rgba(239,68,68,.6)}
+.empty-mini{font-size:.82rem;color:var(--muted);padding:18px 10px;text-align:center}
+
+/* ---------- Content ---------- */
+.content{padding:28px;flex:1;width:100%;max-width:1400px;margin:0 auto}
+.view{display:none}
+.view.active{display:block;animation:fadeUp .4s cubic-bezier(.2,.9,.3,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.page-head{margin-bottom:22px}
+.page-head h2{font-size:1.5rem;letter-spacing:-.03em;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ink)}
+.page-head p{color:var(--muted);font-size:.9rem;margin-top:5px}
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  padding:22px;
+  box-shadow:var(--shadow-sm);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card-head h3{font-size:1rem;letter-spacing:-.02em;font-weight:700}
+.link-btn{
+  background:none;border:0;color:var(--blue);font-weight:600;
+  font-size:.82rem;cursor:pointer;padding:5px 9px;border-radius:8px;
+  transition:background .15s ease,color .15s ease;
+}
+.link-btn:hover{background:var(--blue-soft);color:var(--blue)}
+
+/* ---------- Hero / Landing ---------- */
+.landing{
+  position:relative;border-radius:28px;overflow:hidden;
+  padding:60px 48px 54px;margin-bottom:26px;
+  color:#fff;isolation:isolate;
+  background:
+    radial-gradient(900px 500px at 8% -20%, rgba(139,92,246,.55), transparent 60%),
+    radial-gradient(800px 500px at 105% 0%, rgba(59,130,246,.55), transparent 60%),
+    radial-gradient(600px 400px at 50% 120%, rgba(59,130,246,.22), transparent 70%),
+    linear-gradient(135deg,#050a1e 0%,#0c1433 40%,#140b3b 100%);
+  box-shadow:
+    0 40px 80px -40px rgba(5,10,30,.9),
+    0 20px 40px -20px rgba(124,58,237,.4),
+    inset 0 1px 0 rgba(255,255,255,.08);
+}
+.landing::before{
+  content:'';position:absolute;inset:0;z-index:-1;opacity:.6;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+}
+.landing::after{
+  content:'';position:absolute;width:480px;height:480px;border-radius:50%;
+  right:-140px;bottom:-180px;z-index:-1;
+  background:radial-gradient(circle at 30% 30%, rgba(167,139,250,.55), transparent 65%);
+  filter:blur(20px);
+}
+.landing-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.7rem;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+  padding:7px 15px;border-radius:99px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);
+  color:#c9d6ff;
+  backdrop-filter:blur(10px);
+  position:relative;z-index:2;
+}
+.landing-title{
+  font-size:clamp(3rem,7.5vw,4.8rem);font-weight:900;letter-spacing:-3px;line-height:.92;
+  margin-top:20px;position:relative;z-index:2;
+  background:linear-gradient(115deg,#ffffff 5%,#c4b5fd 42%,#93c5fd 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 20px rgba(167,139,250,.3));
+}
+.landing-tag{
+  font-size:.92rem;font-weight:800;letter-spacing:1.4px;color:#a5b4fc;
+  margin-top:12px;text-transform:uppercase;position:relative;z-index:2;
+}
+.landing-headline{
+  font-size:clamp(1.75rem,4.5vw,3rem);font-weight:800;letter-spacing:-1.4px;
+  line-height:1.05;margin-top:20px;position:relative;z-index:2;color:#fff;
+}
+.landing-headline span{
+  background:linear-gradient(90deg,#a78bfa 0%,#60a5fa 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.landing-sub{
+  font-size:.94rem;color:#b9c4ea;max-width:64ch;margin-top:16px;
+  line-height:1.65;position:relative;z-index:2;
+}
+.landing-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;position:relative;z-index:2}
+
+/* Decorative floating item cards (pure presentation) */
+.hero-floaters{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  overflow:hidden;border-radius:inherit;
+}
+.float-card{
+  position:absolute;display:flex;align-items:center;gap:11px;
+  padding:11px 15px;border-radius:14px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  color:#fff;
+  box-shadow:
+    0 20px 40px -18px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(255,255,255,.12);
+}
+.float-card .fc-ico{
+  font-size:1.45rem;width:36px;height:36px;flex:0 0 auto;
+  display:grid;place-items:center;border-radius:10px;
+  background:linear-gradient(135deg,rgba(59,130,246,.25),rgba(124,58,237,.25));
+  border:1px solid rgba(255,255,255,.1);
+}
+.float-card strong{display:block;font-size:.79rem;font-weight:700;letter-spacing:-.01em}
+.float-card small{display:block;font-size:.66rem;color:#a8b6dc;margin-top:1px}
+.fc-1{top:11%;right:5%;animation:floatA 7s ease-in-out infinite}
+.fc-2{top:40%;right:13%;animation:floatB 8.5s ease-in-out infinite}
+.fc-3{bottom:22%;right:7%;animation:floatA 9s ease-in-out infinite}
+.fc-4{bottom:9%;right:24%;animation:floatB 10s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-11px) rotate(1deg)}}
+@keyframes floatB{0%,100%{transform:translateY(0) rotate(1.5deg)}50%{transform:translateY(-9px) rotate(-1.2deg)}}
+@media (max-width:960px){.hero-floaters{display:none}}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 18px;border-radius:11px;border:1px solid transparent;
+  font-size:.87rem;font-weight:600;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,opacity .18s ease,border-color .18s ease;
+  white-space:nowrap;letter-spacing:-.005em;
+  position:relative;
+}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none !important}
+.btn-primary{
+  background:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);
+  color:#fff;
+  box-shadow:
+    0 12px 28px -14px rgba(37,99,235,.8),
+    0 4px 12px -6px rgba(124,58,237,.6),
+    inset 0 1px 0 rgba(255,255,255,.2);
+}
+.btn-primary:hover:not(:disabled){
+  transform:translateY(-1.5px);
+  box-shadow:
+    0 18px 34px -14px rgba(124,58,237,.9),
+    0 8px 16px -8px rgba(37,99,235,.7),
+    inset 0 1px 0 rgba(255,255,255,.25);
+}
+.btn-outline{background:#fff;border-color:var(--line-strong);color:var(--ink-2)}
+.btn-outline:hover:not(:disabled){
+  border-color:var(--blue);color:var(--blue);
+  transform:translateY(-1px);
+  box-shadow:0 8px 18px -12px rgba(37,99,235,.4);
+}
+.btn-ghost{background:rgba(255,255,255,.08);color:#c9d4ec;border-color:rgba(255,255,255,.14)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);color:#fff}
+.btn-ghost-dark{background:rgba(255,255,255,.08);color:#dbe3ff;border-color:rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+.btn-ghost-dark:hover{background:rgba(255,255,255,.18);color:#fff;transform:translateY(-1.5px)}
+.btn-danger{background:linear-gradient(135deg,#ef4444,#be123c);color:#fff;box-shadow:0 10px 22px -12px rgba(239,68,68,.7)}
+.btn-danger:hover{background:linear-gradient(135deg,#dc2626,#9f1239);transform:translateY(-1px)}
+.btn-ok{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 10px 22px -12px rgba(16,185,129,.7)}
+.btn-ok:hover{background:linear-gradient(135deg,#059669,#047857);transform:translateY(-1px)}
+.btn-sm{padding:7px 13px;font-size:.78rem;border-radius:9px}
+.btn-lg{padding:14px 24px;font-size:.94rem;border-radius:13px;font-weight:600}
+.btn-block{width:100%}
+
+/* ---------- Stats ---------- */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-bottom:24px}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);
+  padding:20px;display:flex;gap:15px;align-items:center;
+  box-shadow:var(--shadow-sm);
+  transition:transform .25s cubic-bezier(.2,.9,.3,1),box-shadow .25s ease,border-color .25s ease;
+  position:relative;overflow:hidden;
+}
+.stat::before{
+  content:'';position:absolute;inset:auto 0 0 0;height:3px;
+  background:linear-gradient(90deg,#3b82f6,#8b5cf6);
+  opacity:0;transition:opacity .25s ease;
+}
+.stat::after{
+  content:'';position:absolute;width:120px;height:120px;border-radius:50%;
+  right:-40px;top:-40px;
+  background:radial-gradient(circle,rgba(59,130,246,.1),transparent 70%);
+  opacity:0;transition:opacity .25s ease;
+}
+.stat:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+  border-color:#cbd5e8;
+}
+.stat:hover::before{opacity:1}
+.stat:hover::after{opacity:1}
+.stat-ico{
+  width:52px;height:52px;flex:0 0 auto;border-radius:14px;
+  display:grid;place-items:center;font-size:1.35rem;
+  background:linear-gradient(135deg,#dbeafe,#bfdbfe);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+  position:relative;
+}
+.stat-ico.purple{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
+.stat-ico.ok{background:linear-gradient(135deg,#d1fae5,#a7f3d0)}
+.stat-ico.warn{background:linear-gradient(135deg,#fef3c7,#fde68a)}
+.stat-val{font-size:1.7rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}
+.stat-lbl{font-size:.77rem;color:var(--muted);font-weight:500;margin-top:2px}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.step{
+  background:linear-gradient(180deg,#fff,#fafbff);
+  border:1px solid var(--line);
+  border-radius:15px;padding:18px 18px 20px;
+  box-shadow:var(--shadow-xs);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.step:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:#cbd5e8}
+.step-num{
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  font-weight:800;font-size:.85rem;color:#fff;
+  background:linear-gradient(135deg,#3b82f6,#7c3aed);
+  box-shadow:0 6px 14px -6px rgba(124,58,237,.6);
+  margin-bottom:12px;
+}
+.step h4{font-size:.92rem;margin-bottom:5px;letter-spacing:-.01em}
+.step p{font-size:.79rem;color:var(--muted);line-height:1.5}
+
+/* ---------- Grids ---------- */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(266px,1fr));gap:18px}
+.section-gap{margin-bottom:24px}
+
+/* ---------- Item cards ---------- */
+.item-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);
+  overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:var(--shadow-sm);
+  transition:transform .28s cubic-bezier(.2,.9,.3,1),box-shadow .28s ease,border-color .28s ease;
+}
+.item-card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow-lg);
+  border-color:#c7d2e8;
+}
+.thumb{
+  position:relative;height:150px;
+  background:linear-gradient(135deg,#eef3ff 0%,#f5edff 100%);
+  display:grid;place-items:center;overflow:hidden;
+}
+.thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(15,23,42,.18));
+  pointer-events:none;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.item-card:hover .thumb img{transform:scale(1.04)}
+.thumb-ico{font-size:2.6rem;opacity:.85;transition:transform .3s ease}
+.item-card:hover .thumb-ico{transform:scale(1.08) rotate(-3deg)}
+.tag{
+  position:absolute;top:12px;left:12px;z-index:2;
+  font-size:.64rem;font-weight:800;letter-spacing:.9px;
+  padding:4px 10px;border-radius:99px;color:#fff;text-transform:uppercase;
+  box-shadow:0 4px 10px -3px rgba(0,0,0,.35);
+  backdrop-filter:blur(4px);
+}
+.tag-lost{background:linear-gradient(135deg,#ef4444,#be123c)}
+.tag-found{background:linear-gradient(135deg,#10b981,#059669)}
+.item-body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.item-body h4{font-size:.97rem;letter-spacing:-.015em;font-weight:700;color:var(--ink);line-height:1.3}
+.item-meta{font-size:.78rem;color:var(--muted);display:flex;gap:6px;align-items:center;line-height:1.4}
+.item-foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rid{font-size:.66rem;color:#94a3b8;font-family:ui-monospace,Menlo,monospace;letter-spacing:.4px}
+
+/* ---------- List rows ---------- */
+.list{display:flex;flex-direction:column;gap:9px}
+.row{
+  display:flex;gap:12px;align-items:center;
+  padding:12px;border-radius:13px;border:1px solid var(--line);
+  background:#fff;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.row:hover{
+  background:#fafbff;border-color:#cbd5e8;
+  transform:translateX(3px);
+  box-shadow:var(--shadow-xs);
+}
+.row-thumb{
+  width:46px;height:46px;flex:0 0 auto;border-radius:12px;overflow:hidden;
+  display:grid;place-items:center;font-size:1.25rem;
+  background:linear-gradient(135deg,#eef3ff,#f5edff);
+}
+.row-thumb img{width:100%;height:100%;object-fit:cover}
+.row-main{min-width:0;flex:1}
+.row-main strong{font-size:.87rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.row-main small{font-size:.74rem;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.row-side{font-size:.72rem;color:var(--muted);text-align:right;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+
+/* ---------- Chips ---------- */
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.69rem;font-weight:700;padding:4px 10px;border-radius:99px;
+  letter-spacing:.2px;text-transform:capitalize;
+  border:1px solid transparent;
+}
+.chip-open{background:var(--blue-soft);color:#1d4ed8;border-color:#c7dbff}
+.chip-returned{background:var(--ok-soft);color:#047857;border-color:#a7f3d0}
+.chip-removed{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+.chip-pending{background:var(--warn-soft);color:#b45309;border-color:#fde68a}
+.chip-approved{background:var(--ok-soft);color:#047857;border-color:#a7f3d0}
+.chip-rejected{background:var(--danger-soft);color:#be123c;border-color:#fecaca}
+.chip-claimed{background:var(--violet-soft);color:#6d28d9;border-color:#ddd6fe}
+
+/* ---------- Forms ---------- */
+.form{padding:26px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(242px,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:.8rem;font-weight:600;color:var(--ink-2);letter-spacing:-.005em}
+.req{color:var(--danger);margin-left:2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=search],input[type=number],select,textarea{
+  width:100%;padding:11px 14px;
+  border:1px solid var(--line-strong);border-radius:12px;
+  font-size:.87rem;font-family:inherit;color:var(--ink);
+  background:#fff;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+  letter-spacing:inherit;
+}
+input:hover,select:hover,textarea:hover{border-color:#b8c4da}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--blue-bright);
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(59,130,246,.12),0 2px 6px -2px rgba(59,130,246,.1);
+}
+input.invalid,select.invalid,textarea.invalid{
+  border-color:var(--danger);
+  box-shadow:0 0 0 4px rgba(239,68,68,.1);
+}
+input::placeholder,textarea::placeholder{color:#94a3b8}
+textarea{resize:vertical;min-height:98px;line-height:1.5}
+select{
+  cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:38px;
+}
+.err{font-size:.72rem;color:var(--danger);min-height:0;font-weight:500}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.hint{font-size:.74rem;color:var(--muted);line-height:1.5}
+.muted{color:var(--muted);font-weight:600;margin-right:4px}
+
+/* Uploader */
+.uploader{
+  border:2px dashed var(--line-strong);border-radius:14px;padding:18px;text-align:center;
+  background:linear-gradient(180deg,#fbfcff,#f8faff);
+  transition:border-color .2s ease,background .2s ease;
+}
+.uploader:hover{border-color:var(--blue-bright);background:linear-gradient(180deg,#f5f9ff,#eef4ff)}
+.uploader input[type=file]{display:none}
+.uploader label{cursor:pointer;display:block;font-size:.83rem;color:var(--muted);font-weight:500}
+.uploader label strong{color:var(--blue);font-weight:700}
+.preview{margin-top:12px;display:flex;justify-content:center;position:relative}
+.preview img{max-height:160px;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow-xs)}
+.chip-x{
+  position:absolute;top:-8px;right:calc(50% - 78px);
+  background:linear-gradient(135deg,#ef4444,#be123c);color:#fff;border:0;border-radius:99px;
+  font-size:.66rem;font-weight:700;padding:5px 11px;cursor:pointer;
+  box-shadow:0 6px 14px -6px rgba(239,68,68,.6);
+}
+
+/* ---------- Filter bar ---------- */
+.filter-bar{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));
+  gap:13px;margin-bottom:22px;align-items:center;
+}
+.filter-bar input,.filter-bar select{font-size:.82rem;padding:10px 13px}
+
+/* ---------- Match cards ---------- */
+.match-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-xl);
+  padding:18px;margin-bottom:18px;box-shadow:var(--shadow-sm);
+  transition:box-shadow .25s ease,transform .25s ease,border-color .25s ease;
+}
+.match-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:#cbd5e8}
+.match-head{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.score-ring{
+  position:relative;width:68px;height:68px;flex:0 0 auto;border-radius:50%;
+  background:conic-gradient(from -90deg,var(--ring,#3b82f6) calc(var(--p) * 1%),#eef2f9 0);
+  display:grid;place-items:center;
+  box-shadow:inset 0 1px 3px rgba(15,23,42,.06),0 6px 16px -8px rgba(15,23,42,.15);
+}
+.score-ring span{
+  width:53px;height:53px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--ink);
+  box-shadow:0 1px 3px rgba(15,23,42,.05);
+}
+.match-head-txt{flex:1;min-width:180px}
+.match-head-txt strong{font-size:.95rem;letter-spacing:-.01em}
+.match-head-txt p{font-size:.74rem;color:var(--muted);margin-top:2px}
+.match-btns{display:flex;gap:8px;flex-wrap:wrap}
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.match-col{
+  background:linear-gradient(180deg,#fafbff,#f5f8ff);
+  border:1px solid var(--line);border-radius:13px;padding:13px;
+}
+.match-col h5{
+  font-size:.7rem;text-transform:uppercase;letter-spacing:1px;
+  color:var(--muted);margin-bottom:8px;font-weight:700;
+}
+.match-col p{font-size:.82rem;color:var(--ink-2);line-height:1.5}
+.match-notes{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.note-line{font-size:.78rem;display:flex;gap:7px;align-items:flex-start;line-height:1.45}
+.note-line.yes{color:#047857;font-weight:500}
+.note-line.no{color:#b45309;font-weight:500}
+.disclaimer{
+  font-size:.76rem;color:var(--ink-2);
+  background:linear-gradient(135deg,#fafbff,#f3f7ff);
+  border:1px solid #dbe6fa;border-left:3px solid var(--blue-bright);
+  border-radius:12px;padding:13px 16px;margin-bottom:20px;line-height:1.55;
+}
+
+/* ---------- Empty states ---------- */
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty .emoji{font-size:2.8rem;display:block;margin-bottom:12px;opacity:.8}
+.empty h4{color:var(--ink-2);font-size:1rem;margin-bottom:5px;font-weight:700;letter-spacing:-.01em}
+.empty p{font-size:.84rem;max-width:44ch;margin:0 auto;line-height:1.55}
+
+/* ---------- Tables ---------- */
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.81rem;min-width:640px;background:#fff}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{
+  background:linear-gradient(180deg,#fafbff,#f5f7fc);
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.8px;
+  color:var(--muted);font-weight:700;
+}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:#fafbff}
+.td-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ---------- Toast ---------- */
+.toast-stack{
+  position:fixed;right:22px;bottom:22px;z-index:9000;
+  display:flex;flex-direction:column;gap:11px;max-width:min(380px,calc(100vw - 44px));
+}
+.toast{
+  display:flex;gap:11px;align-items:flex-start;
+  background:#fff;border:1px solid var(--line);
+  border-left:4px solid var(--blue);
+  border-radius:14px;padding:13px 16px;
+  box-shadow:var(--shadow-lg);font-size:.84rem;color:var(--ink-2);
+  animation:slideIn .35s cubic-bezier(.2,.9,.3,1.15);
+  line-height:1.45;
+}
+.toast.success{border-left-color:var(--ok)}
+.toast.error{border-left-color:var(--danger)}
+.toast.warn{border-left-color:var(--warn)}
+.toast.out{animation:slideOut .3s forwards}
+@keyframes slideIn{from{opacity:0;transform:translateX(44px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes slideOut{to{opacity:0;transform:translateX(44px) scale(.96)}}
+
+/* ---------- Modal ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:8000;
+  background:rgba(8,15,40,.55);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  display:grid;place-items:center;padding:18px;
+  opacity:0;transition:opacity .22s ease;
+}
+.modal-backdrop.show{opacity:1}
+.modal{
+  width:100%;max-width:520px;max-height:88vh;overflow:auto;
+  background:#fff;border-radius:20px;
+  box-shadow:0 40px 90px -40px rgba(8,15,40,.9),0 10px 30px -12px rgba(8,15,40,.3);
+  transform:translateY(16px) scale(.97);
+  transition:transform .28s cubic-bezier(.2,.9,.3,1.15);
+}
+.modal.wide{max-width:800px}
+.modal-backdrop.show .modal{transform:none}
+.modal-head{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:18px 22px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:#fff;z-index:2;
+  border-radius:20px 20px 0 0;
+}
+.modal-head h3{font-size:1.02rem;letter-spacing:-.02em;font-weight:700}
+.modal-body{padding:22px}
+.modal-foot{
+  display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;
+  padding:16px 22px;border-top:1px solid var(--line);
+  position:sticky;bottom:0;background:#fff;
+  border-radius:0 0 20px 20px;
+}
+.confirm-msg{font-size:.9rem;color:var(--ink-2);line-height:1.65}
+
+/* Detail modal */
+.detail-hero{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.detail-img{
+  width:158px;height:158px;flex:0 0 auto;border-radius:16px;overflow:hidden;
+  background:linear-gradient(135deg,#eef3ff,#f5edff);
+  display:grid;place-items:center;font-size:2.8rem;
+  box-shadow:var(--shadow-sm);
+}
+.detail-img img{width:100%;height:100%;object-fit:cover}
+.detail-info{flex:1;min-width:200px}
+.detail-info h4{font-size:1.16rem;letter-spacing:-.02em;margin-bottom:8px;font-weight:700}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:7px 14px;font-size:.82rem;margin-top:14px}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{color:var(--ink-2);word-break:break-word;font-weight:500}
+.private-box{
+  margin-top:16px;
+  background:linear-gradient(135deg,#fffaf3,#fff7ec);
+  border:1px dashed #f0c9a0;
+  border-radius:12px;padding:12px 14px;
+  font-size:.79rem;color:#a15c14;line-height:1.55;
+}
+.section-title{
+  font-size:.72rem;text-transform:uppercase;letter-spacing:1.1px;
+  color:var(--muted);font-weight:700;margin:20px 0 10px;
+}
+
+/* Timeline */
+.timeline{display:flex;flex-direction:column;gap:0;margin-top:12px}
+.tl-step{display:flex;gap:12px;padding-bottom:18px;position:relative}
+.tl-step:last-child{padding-bottom:0}
+.tl-step::before{
+  content:'';position:absolute;left:9px;top:22px;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--line),transparent);
+}
+.tl-step:last-child::before{display:none}
+.tl-dot{
+  width:20px;height:20px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;font-size:.64rem;color:#fff;
+  background:#cbd5e1;z-index:1;font-weight:700;
+}
+.tl-step.done .tl-dot{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+.tl-step.active .tl-dot{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.tl-step.fail .tl-dot{background:linear-gradient(135deg,#ef4444,#be123c);box-shadow:0 0 0 3px rgba(239,68,68,.15)}
+.tl-txt strong{font-size:.85rem;display:block;letter-spacing:-.005em}
+.tl-txt small{font-size:.73rem;color:var(--muted);line-height:1.4;margin-top:2px;display:block}
+
+/* ---------- Handover ---------- */
+.handover-card{
+  border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;
+  background:linear-gradient(180deg,#fff,#fafbff);
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.handover-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cbd5e8}
+.hc-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
+.hc-head strong{font-size:.94rem;display:block;letter-spacing:-.01em}
+.hc-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px 14px;font-size:.79rem;color:var(--ink-2)}
+.hc-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
+.handover-grid{display:grid;grid-template-columns:272px 1fr;gap:24px}
+@media (max-width:760px){.handover-grid{grid-template-columns:1fr}}
+.qr-box{
+  background:linear-gradient(180deg,#f8fafc,#f3f6fc);
+  border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;
+}
+.qr-target{
+  background:#fff;border-radius:14px;padding:14px;
+  display:grid;place-items:center;min-height:200px;
+  box-shadow:inset 0 1px 3px rgba(15,23,42,.05);
+}
+.qr-target svg,.qr-target canvas,.qr-target img{width:100%;height:auto;max-width:214px;display:block;image-rendering:pixelated}
+.qr-caption{font-size:.66rem;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);margin-top:14px;font-weight:700}
+.qr-id{
+  font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:1.2px;
+  font-size:.98rem;color:var(--ink);margin:4px 0 14px;
+}
+.check{
+  display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--ink-2);
+  padding:10px 0;cursor:pointer;line-height:1.5;
+}
+.check input{margin-top:2px;width:17px;height:17px;accent-color:var(--blue);cursor:pointer;flex:0 0 auto}
+.qr-warning{
+  margin-top:14px;font-size:.72rem;color:#a15c14;
+  background:linear-gradient(135deg,#fffaf3,#fff7ec);
+  border:1px dashed #f0c9a0;
+  border-radius:11px;padding:10px 12px;text-align:left;line-height:1.5;
+}
+
+.receipt{text-align:center}
+.receipt-check{
+  width:74px;height:74px;margin:0 auto 14px;border-radius:50%;
+  display:grid;place-items:center;font-size:2.1rem;
+  background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#047857;
+  box-shadow:0 12px 28px -12px rgba(16,185,129,.6),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.receipt h3{font-size:1.18rem;letter-spacing:-.02em;font-weight:800}
+.receipt-rows{margin-top:20px;text-align:left;border:1px dashed var(--line);border-radius:14px;overflow:hidden;background:#fafbff}
+.receipt-rows>div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.83rem}
+.receipt-rows>div:last-child{border-bottom:0}
+.receipt-rows span{color:var(--muted);font-weight:600}
+.receipt-rows strong{text-align:right;word-break:break-word;font-weight:700}
+
+/* ---------- Scrim ---------- */
+.scrim{
+  position:fixed;inset:0;background:rgba(8,15,40,.55);
+  backdrop-filter:blur(3px);
+  z-index:55;opacity:0;visibility:hidden;
+  transition:opacity .28s ease,visibility .28s ease;
+}
+.scrim.show{opacity:1;visibility:visible}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .sidebar{transform:translateX(-100%);box-shadow:0 0 80px rgba(0,0,0,.5)}
+  .sidebar.open{transform:none}
+  .main{margin-left:0}
+  .menu-btn{display:grid}
+  .content{padding:22px 18px}
+  .topbar{padding:13px 18px}
+  .grid-2{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .content{padding:16px 12px}
+  .card{padding:18px}
+  .landing{padding:38px 24px 36px;border-radius:22px}
+  .landing-cta .btn{flex:1 1 100%}
+  .match-cols{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{padding:14px;gap:11px;border-radius:16px}
+  .stat-val{font-size:1.35rem}
+  .stat-ico{width:40px;height:40px;font-size:1.05rem;border-radius:11px}
+  .topbar-actions .btn span.lbl{display:none}
+  .detail-img{width:100%;height:190px}
+  .kv{grid-template-columns:100px 1fr}
+  .toast-stack{right:12px;left:12px;bottom:12px;max-width:none}
+  .filter-bar{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  .hero-floaters{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOADER ================= -->
+<div class="app-loader" id="appLoader">
+  <div class="spinner"></div>
+  <p>Loading Findora…</p>
+</div>
+
+<!-- ================= APP SHELL ================= -->
+<div class="app-shell">
+
+  <!-- ---------- SIDEBAR ---------- -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">🔎</div>
+      <div>
+        <h1>Findora</h1>
+        <span>Campus Lost &amp; Found</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <button class="nav-item active" data-view="dashboard"><span class="ico">🏠</span> Home</button>
+      <button class="nav-item" data-view="report-lost"><span class="ico">📌</span> Report Lost</button>
+      <button class="nav-item" data-view="report-found"><span class="ico">📦</span> Report Found</button>
+      <button class="nav-item" data-view="matches"><span class="ico">🧠</span> Smart Matches <span class="pill" id="navMatchCount">0</span></button>
+      <button class="nav-item" data-view="browse"><span class="ico">🔍</span> Browse Items</button>
+      <button class="nav-item" data-view="my-reports"><span class="ico">🗂️</span> My Reports</button>
+      <button class="nav-item" data-view="handover"><span class="ico">🔐</span> Handover Desk <span class="pill" id="navHandoverCount">0</span></button>
+      <button class="nav-item" data-view="track-claim"><span class="ico">🎫</span> Track Claim</button>
+      <div class="nav-sep">Administration</div>
+      <button class="nav-item" data-view="admin"><span class="ico">🛡️</span> Admin Demo</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="btn btn-ghost btn-block" id="resetDemoBtn">♻️ Reset Demo Data</button>
+      <p class="tiny">ITM Gwalior · Sithouli<br>Frontend demo · data stays in your browser</p>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ---------- MAIN ---------- -->
+  <div class="main">
+
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="topbar-title" id="pageTitle">Home</div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+          🔔<span class="badge hidden" id="notifBadge">0</span>
+        </button>
+        <div class="notif-panel" id="notifPanel"></div>
+        <button class="btn btn-primary btn-sm" data-view="report-lost">＋ <span class="lbl">New Report</span></button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- ================= HOME / LANDING ================= -->
+      <section class="view active" id="view-dashboard">
+
+        <!-- HERO (content preserved, only decorative floaters added) -->
+        <div class="landing">
+          <span class="landing-badge">📍 ITM Gwalior · Sithouli Campus</span>
+          <h1 class="landing-title">Findora</h1>
+          <p class="landing-tag">Find It. Verify It. Return It. 🔥</p>
+          <h2 class="landing-headline">Lost Today.<br><span>Found Tomorrow.</span></h2>
+          <p class="landing-sub">
+            The campus lost &amp; found desk, rebuilt around trust. Smart matching pairs lost and found reports,
+            and every return is sealed with a unique QR-verified handover — so the right item reaches the right person.
+          </p>
+          <div class="landing-cta">
+            <button class="btn btn-primary btn-lg" data-view="report-lost">📌 I lost something</button>
+            <button class="btn btn-outline btn-lg" data-view="report-found">📦 I found something</button>
+            <button class="btn btn-ghost-dark btn-lg" data-view="browse">🔍 Browse items</button>
+          </div>
+
+          <!-- Pure decorative floating cards (presentation only, pointer-events: none) -->
+          <div class="hero-floaters" aria-hidden="true">
+            <div class="float-card fc-1"><span class="fc-ico">🎒</span><div><strong>Lost Bag</strong><small>College Campus Road</small></div></div>
+            <div class="float-card fc-2"><span class="fc-ico">🪪</span><div><strong>ID Card</strong><small>Library</small></div></div>
+            <div class="float-card fc-3"><span class="fc-ico">🎧</span><div><strong>Headphones</strong><small>Newton Block</small></div></div>
+            <div class="float-card fc-4"><span class="fc-ico">🔑</span><div><strong>Keys</strong><small>Cafeteria</small></div></div>
+          </div>
+        </div>
+
+        <div id="handoverAlert"></div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="card section-gap">
+          <div class="card-head"><h3>⚡ How Findora works</h3></div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <h4>Report</h4>
+              <p>Lost or found? Post the details in under a minute — with a photo if you have one.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <h4>Match</h4>
+              <p>Our engine scores every lost vs. found pair across name, category, colour, location, date and keywords.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <h4>Claim</h4>
+              <p>The owner submits a claim with private proof of ownership. Nothing sensitive is shown publicly.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <h4>QR Handover</h4>
+              <p>Approved claims get a unique QR. Scan it at handover to close the loop and mark the item returned.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>🕒 Recently Reported</h3>
+              <button class="link-btn" data-view="browse">View all →</button>
+            </div>
+            <div class="list" id="recentList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>🧠 Possible Matches</h3>
+              <button class="link-btn" data-view="matches">See all →</button>
+            </div>
+            <div class="list" id="dashMatches"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= REPORT LOST ================= -->
+      <section class="view" id="view-report-lost">
+        <div class="page-head">
+          <h2>Report a Lost Item</h2>
+          <p>The more detail you provide, the better our matching engine can help.</p>
+        </div>
+
+        <form class="card form" id="lostForm" novalidate autocomplete="off">
+          <div class="form-grid">
+            <div class="field">
+              <label for="lostName">Item name <span class="req">*</span></label>
+              <input id="lostName" name="itemName" type="text" maxlength="80" placeholder="e.g. Black leather wallet" required>
+              <small class="err" data-err="itemName"></small>
+            </div>
+
+            <div class="field">
+              <label for="lostCategory">Category <span class="req">*</span></label>
+              <select id="lostCategory" name="itemCategory" required><option value="">Select a category…</option></select>
+              <small class="err" data-err="itemCategory"></small>
+            </div>
+
+            <div class="field">
+              <label for="lostColor">Item colour <span class="req">*</span></label>
+              <input id="lostColor" name="itemColor" type="text" list="colorList" maxlength="30" placeholder="e.g. Black" required>
+              <small class="err" data-err="itemColor"></small>
+            </div>
+
+            <div class="field">
+              <label for="lostDate">Date lost <span class="req">*</span></label>
+              <input id="lostDate" name="itemDate" type="date" required>
+              <small class="err" data-err="itemDate"></small>
+            </div>
+
+            <div class="field">
+              <label for="lostLocation">Location lost <span class="req">*</span></label>
+              <select id="lostLocation" name="itemLocation" required></select>
+              <input id="lostLocationOther" type="text" maxlength="80" placeholder="Type the location…" style="display:none" aria-label="Other location">
+              <small class="err" data-err="itemLocation"></small>
+            </div>
+
+            <div class="field full">
+              <label for="lostDescription">Description <span class="req">*</span></label>
+              <textarea id="lostDescription" name="itemDescription" maxlength="500" placeholder="Describe the item: brand, size, marks, contents…" required></textarea>
+              <small class="err" data-err="itemDescription"></small>
+            </div>
+
+            <div class="field full">
+              <label for="lostExtra">Additional identifying information</label>
+              <textarea id="lostExtra" name="itemExtra" maxlength="300" placeholder="Anything only the real owner would know (scratches, stickers, engraving…). Kept private."></textarea>
+            </div>
+
+            <div class="field full">
+              <label>Item photo <span class="hint">(optional · JPG / PNG / WEBP · max 3 MB)</span></label>
+              <div class="uploader">
+                <input type="file" id="lostImage" accept="image/*">
+                <label for="lostImage">📷 <strong>Click to upload</strong> or drag a photo here</label>
+                <div class="preview" id="lostPreview"><span class="hint">No image selected</span></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="lostContactName">Your name <span class="req">*</span></label>
+              <input id="lostContactName" name="contactName" type="text" maxlength="60" placeholder="e.g. Aarav Sharma" required>
+              <small class="err" data-err="contactName"></small>
+            </div>
+
+            <div class="field">
+              <label for="lostContactEmail">Contact email <span class="req">*</span></label>
+              <input id="lostContactEmail" name="contactEmail" type="email" maxlength="90" placeholder="you@itm.edu" required>
+              <small class="err" data-err="contactEmail"></small>
+            </div>
+
+            <div class="field">
+              <label for="lostContactPhone">Contact phone</label>
+              <input id="lostContactPhone" name="contactPhone" type="tel" maxlength="25" placeholder="Optional">
+            </div>
+          </div>
+
+          <p class="hint" style="margin-top:16px">🔒 Contact details are private and are never shown publicly on item pages.</p>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline">Clear form</button>
+            <button type="submit" class="btn btn-primary">Submit Lost Report</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================= REPORT FOUND ================= -->
+      <section class="view" id="view-report-found">
+        <div class="page-head">
+          <h2>Report a Found Item</h2>
+          <p>Thank you for helping! Detailed reports make it much easier to reunite items with owners.</p>
+        </div>
+
+        <form class="card form" id="foundForm" novalidate autocomplete="off">
+          <div class="form-grid">
+            <div class="field">
+              <label for="foundName">Item name <span class="req">*</span></label>
+              <input id="foundName" name="itemName" type="text" maxlength="80" placeholder="e.g. Black leather wallet" required>
+              <small class="err" data-err="itemName"></small>
+            </div>
+
+            <div class="field">
+              <label for="foundCategory">Category <span class="req">*</span></label>
+              <select id="foundCategory" name="itemCategory" required><option value="">Select a category…</option></select>
+              <small class="err" data-err="itemCategory"></small>
+            </div>
+
+            <div class="field">
+              <label for="foundColor">Item colour <span class="req">*</span></label>
+              <input id="foundColor" name="itemColor" type="text" list="colorList" maxlength="30" placeholder="e.g. Black" required>
+              <small class="err" data-err="itemColor"></small>
+            </div>
+
+            <div class="field">
+              <label for="foundDate">Date found <span class="req">*</span></label>
+              <input id="foundDate" name="itemDate" type="date" required>
+              <small class="err" data-err="itemDate"></small>
+            </div>
+
+            <div class="field">
+              <label for="foundLocation">Location found <span class="req">*</span></label>
+              <select id="foundLocation" name="itemLocation" required></select>
+              <input id="foundLocationOther" type="text" maxlength="80" placeholder="Type the location…" style="display:none" aria-label="Other location">
+              <small class="err" data-err="itemLocation"></small>
+            </div>
+
+            <div class="field full">
+              <label for="foundDescription">Description <span class="req">*</span></label>
+              <textarea id="foundDescription" name="itemDescription" maxlength="500" placeholder="Describe the item as you found it…" required></textarea>
+              <small class="err" data-err="itemDescription"></small>
+            </div>
+
+            <div class="field full">
+              <label for="foundExtra">Where is the item now?</label>
+              <textarea id="foundExtra" name="itemExtra" maxlength="300" placeholder="e.g. Handed to the security desk near Newton Block, or kept safely with me."></textarea>
+            </div>
+
+            <div class="field full">
+              <label>Item photo <span class="hint">(optional · JPG / PNG / WEBP · max 3 MB)</span></label>
+              <div class="uploader">
+                <input type="file" id="foundImage" accept="image/*">
+                <label for="foundImage">📷 <strong>Click to upload</strong> or drag a photo here</label>
+                <div class="preview" id="foundPreview"><span class="hint">No image selected</span></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="foundContactName">Your name <span class="req">*</span></label>
+              <input id="foundContactName" name="contactName" type="text" maxlength="60" placeholder="e.g. Priya Menon" required>
+              <small class="err" data-err="contactName"></small>
+            </div>
+
+            <div class="field">
+              <label for="foundContactEmail">Contact email <span class="req">*</span></label>
+              <input id="foundContactEmail" name="contactEmail" type="email" maxlength="90" placeholder="you@itm.edu" required>
+              <small class="err" data-err="contactEmail"></small>
+            </div>
+
+            <div class="field">
+              <label for="foundContactPhone">Contact phone</label>
+              <input id="foundContactPhone" name="contactPhone" type="tel" maxlength="25" placeholder="Optional">
+            </div>
+          </div>
+
+          <p class="hint" style="margin-top:16px">🔒 Contact details are private and are never shown publicly on item pages.</p>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline">Clear form</button>
+            <button type="submit" class="btn btn-primary">Submit Found Report</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================= SMART MATCHES ================= -->
+      <section class="view" id="view-matches">
+        <div class="page-head">
+          <h2>Smart Matches</h2>
+          <p>Pairs of lost &amp; found reports ranked by similarity.</p>
+        </div>
+
+        <div class="disclaimer">
+          ℹ️ <strong>Match scores indicate similarity only.</strong> A high score does not prove ownership.
+          Every claim is reviewed through the claim-request process before an item is handed over.
+        </div>
+
+        <div class="card filter-bar" style="margin-bottom:18px">
+          <div class="field" style="grid-column:span 2">
+            <label for="matchThreshold">Minimum match score: <strong id="matchThresholdVal">45%</strong></label>
+            <input type="range" id="matchThreshold" min="20" max="95" step="5" value="45" style="padding:0">
+          </div>
+          <div class="field">
+            <label for="matchCategory">Category</label>
+            <select id="matchCategory"><option value="">All categories</option></select>
+          </div>
+        </div>
+
+        <div id="matchesList"></div>
+      </section>
+
+      <!-- ================= BROWSE ================= -->
+      <section class="view" id="view-browse">
+        <div class="page-head">
+          <h2>Browse Items</h2>
+          <p>Search every active lost and found report across campus.</p>
+        </div>
+
+        <div class="card filter-bar">
+          <div class="field" style="grid-column:span 2">
+            <label for="browseSearch">Search</label>
+            <input id="browseSearch" type="search" placeholder="Search by item name or keyword…">
+          </div>
+          <div class="field">
+            <label for="browseCategory">Category</label>
+            <select id="browseCategory"><option value="">All categories</option></select>
+          </div>
+          <div class="field">
+            <label for="browseType">Status</label>
+            <select id="browseType">
+              <option value="">Lost &amp; Found</option>
+              <option value="lost">Lost only</option>
+              <option value="found">Found only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="browseLocation">Location</label>
+            <select id="browseLocation"><option value="">All locations</option></select>
+          </div>
+          <div class="field">
+            <label for="browseSort">Sort by</label>
+            <select id="browseSort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name A–Z</option>
+              <option value="match">Best match %</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="browseMinMatch">Min. match %</label>
+            <select id="browseMinMatch">
+              <option value="0">Any</option>
+              <option value="45">45%+</option>
+              <option value="60">60%+</option>
+              <option value="75">75%+</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="browseResults"></div>
+      </section>
+
+      <!-- ================= MY REPORTS ================= -->
+      <section class="view" id="view-my-reports">
+        <div class="page-head">
+          <h2>My Reports</h2>
+          <p>Reports created in this browser. Edit, delete, mark returned, or review incoming claims.</p>
+        </div>
+        <div id="myReportsList"></div>
+      </section>
+
+      <!-- ================= HANDOVER DESK ================= -->
+      <section class="view" id="view-handover">
+        <div class="page-head">
+          <h2>Handover Desk</h2>
+          <p>Verify ownership and complete a secure, QR-backed return.</p>
+        </div>
+
+        <div class="disclaimer">
+          🔐 <strong>How it works:</strong> once a claim is approved, Findora issues a unique handover QR.
+          At handover, the finder scans the QR (or enters the handover ID) and both sides confirm.
+          Only then is the item marked <strong>Successfully Returned ✅</strong>, and a receipt with a unique
+          handover ID + date is stored as proof.
+          <br><br>
+          ⚠️ <strong>Demo note:</strong> this QR flow runs entirely in the browser. Real-world security
+          (unforgeable codes, identity checks, audit logs) requires a backend — a frontend QR alone cannot
+          guarantee secure verification.
+        </div>
+
+        <div class="card section-gap">
+          <div class="card-head"><h3>🔎 Verify a handover ID</h3></div>
+          <form id="verifyHandoverForm" style="display:flex;gap:10px;flex-wrap:wrap">
+            <input id="verifyHandoverInput" type="text" placeholder="e.g. HND-AB12C" autocomplete="off"
+                   style="flex:1;min-width:200px;text-transform:uppercase">
+            <button class="btn btn-primary" type="submit">Verify handover</button>
+          </form>
+          <div id="verifyHandoverResult" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card section-gap">
+          <div class="card-head">
+            <h3>⏳ Awaiting Handover</h3>
+            <span class="hint" id="pendingHandoverCount"></span>
+          </div>
+          <div id="pendingHandovers"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>✅ Completed Handovers</h3>
+            <span class="hint" id="completedHandoverCount"></span>
+          </div>
+          <div id="completedHandovers"></div>
+        </div>
+      </section>
+
+      <!-- ================= TRACK CLAIM ================= -->
+      <section class="view" id="view-track-claim">
+        <div class="page-head">
+          <h2>Track a Claim</h2>
+          <p>Enter the claim ID you received when you submitted a claim request.</p>
+        </div>
+
+        <div class="card">
+          <form id="trackForm" style="display:flex;gap:10px;flex-wrap:wrap">
+            <input id="trackInput" type="text" placeholder="e.g. CLM-AB12C" autocomplete="off"
+                   style="flex:1;min-width:200px;text-transform:uppercase">
+            <button class="btn btn-primary" type="submit">🔎 Track Claim</button>
+          </form>
+          <div id="trackResult" style="margin-top:16px"></div>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <div class="card-head"><h3>🎫 Claims submitted from this browser</h3></div>
+          <div class="list" id="myClaimsList"></div>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN ================= -->
+      <section class="view" id="view-admin">
+        <div class="page-head">
+          <h2>Admin Dashboard <span class="chip chip-pending">DEMO</span></h2>
+          <p>Administrative tools for reviewing reports, claims and handovers.</p>
+        </div>
+
+        <div class="disclaimer" style="border-color:#f0c9a0;background:#fff8f1;color:#a15c14">
+          ⚠️ <strong>Demonstration panel only.</strong> This app runs entirely in your browser with
+          <code>localStorage</code>. There is no real authentication, no server, and no secure permission model.
+          Anyone using this browser can access this panel. Do not treat it as a secure admin system.
+        </div>
+
+        <div class="stats-grid" id="adminStats"></div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-head">
+            <h3>📋 All Reports</h3>
+            <span class="hint" id="adminReportCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Type</th><th>Item</th><th>Location</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="adminReportsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-head">
+            <h3>🎫 Claim Requests</h3>
+            <span class="hint" id="adminClaimCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Claim ID</th><th>Item</th><th>Claimant</th><th>Student ID</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="adminClaimsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>🔐 Handover Records</h3>
+            <span class="hint" id="adminHandoverCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Handover ID</th><th>Item</th><th>Owner</th><th>Finder</th><th>Status</th><th>Completed</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="adminHandoversBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ---------- Datalists ---------- -->
+<datalist id="colorList">
+  <option value="Black"></option><option value="White"></option><option value="Grey"></option>
+  <option value="Silver"></option><option value="Blue"></option><option value="Navy"></option>
+  <option value="Red"></option><option value="Maroon"></option><option value="Green"></option>
+  <option value="Yellow"></option><option value="Brown"></option><option value="Pink"></option>
+  <option value="Purple"></option><option value="Orange"></option><option value="Transparent"></option>
+</datalist>
+<datalist id="locationList"></datalist>
+
+<!-- ---------- Toast stack ---------- -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<!-- ---------- QR library (same CDN as before, no change) ---------- -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+
+<script>
+/* =========================================================================
+   FINDORA — CAMPUS LOST & FOUND (ITM Gwalior · Sithouli)
+   Vanilla JS · LocalStorage · No frameworks
+   >>> LOGIC UNCHANGED — this block is byte-for-byte the original <<<
+   ========================================================================= */
+
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+function escapeHtml(value) {
+  return String(value === null || value === undefined ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function newId(prefix, existing = []) {
+  let id, guard = 0;
+  do {
+    id = prefix + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+    guard++;
+  } while (existing.some((item) => item.id === id) && guard < 100);
+  return id;
+}
+
+function fmtDate(value) {
+  if (!value) return '—';
+  const d = new Date(value + 'T00:00:00');
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function fmtDateTime(ts) {
+  if (!ts) return '—';
+  const d = new Date(ts);
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+function daysBetween(a, b) {
+  const d1 = new Date(a + 'T00:00:00');
+  const d2 = new Date(b + 'T00:00:00');
+  if (Number.isNaN(d1.getTime()) || Number.isNaN(d2.getTime())) return null;
+  return Math.abs(Math.round((d2 - d1) / 86400000));
+}
+
+function timeAgo(ts) {
+  const diff = Math.max(0, Date.now() - ts);
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins + ' min ago';
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return hours + ' hr ago';
+  const days = Math.floor(hours / 24);
+  return days + ' day' + (days === 1 ? '' : 's') + ' ago';
+}
+
+function isoDaysAgo(n) {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+function todayIso() { return new Date().toISOString().slice(0, 10); }
+
+const CAMPUS_LOCATIONS = [
+  'Happiness','Cafeteria','Newton Block','Neumann Block','Shannon Block',
+  'Reynold Block','Kautilya Block','Einstein Block','Naad','Aamutsav',
+  'Library','Sports Arena','College Campus Road'
+];
+
+const CATEGORIES = [
+  'ID Card','Wallet','Electronics','Bottle','Books & Notes',
+  'Bag','Keys','Clothing','Accessories','Documents','Other'
+];
+
+const CATEGORY_ICON = {
+  'ID Card':'🪪','Wallet':'👛','Electronics':'🎧','Bottle':'🍶',
+  'Books & Notes':'📓','Bag':'🎒','Keys':'🔑','Clothing':'🧥',
+  'Accessories':'⌚','Documents':'📄','Other':'📦'
+};
+
+const KEYS = {
+  reports:   'slf.reports.v2',
+  claims:    'slf.claims.v2',
+  handovers: 'slf.handovers.v2',
+  notifs:    'slf.notifs.v2',
+  seeded:    'slf.seeded.v2'
+};
+
+const MIN_MATCH_SCORE = 45;
+
+const state = {
+  reports: [], claims: [], handovers: [], notifs: [], matches: [],
+  view: 'dashboard', matchThreshold: MIN_MATCH_SCORE, matchCategoryFilter: ''
+};
+
+function readStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return fallback;
+    return parsed.filter((x) => x && typeof x === 'object' && typeof x.id === 'string');
+  } catch (err) { console.warn('[Findora] Could not read', key, err); return fallback; }
+}
+
+function writeStore(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch (err) {
+    console.error('[Findora] Write failed for', key, err);
+    toast('Browser storage is full — remove some reports or reset the demo data.', 'error');
+    return false;
+  }
+}
+
+const persist = {
+  reports:   () => writeStore(KEYS.reports, state.reports),
+  claims:    () => writeStore(KEYS.claims, state.claims),
+  handovers: () => writeStore(KEYS.handovers, state.handovers),
+  notifs:    () => writeStore(KEYS.notifs, state.notifs)
+};
+
+function loadState() {
+  state.reports   = readStore(KEYS.reports, []);
+  state.claims    = readStore(KEYS.claims, []);
+  state.handovers = readStore(KEYS.handovers, []);
+  state.notifs    = readStore(KEYS.notifs, []);
+}
+
+function seedDemoData() {
+  const raw = [
+    { type:'lost', name:'Student ID Card', category:'ID Card', color:'White', location:'Library', date:isoDaysAgo(3),
+      description:'White student ID card with my photo and roll number. Lost near the reading hall on the second floor.',
+      extra:'There is a small blue sticker on the back of the card.',
+      contact:{ name:'Aarav Sharma', email:'aarav.sharma@itm.edu', phone:'+91 98765 43210' }, mine:true },
+    { type:'found', name:'Student ID Card', category:'ID Card', color:'White', location:'Library', date:isoDaysAgo(3),
+      description:'Found a white college ID card near the library entrance. It has a blue sticker on the back.',
+      extra:'Handed over to the library help desk.',
+      contact:{ name:'Priya Menon', email:'priya.menon@itm.edu', phone:'+91 91234 56780' }, mine:false },
+    { type:'found', name:'Black Leather Wallet', category:'Wallet', color:'Black', location:'Cafeteria', date:isoDaysAgo(2),
+      description:'Black leather wallet found under a table in the cafeteria. Contains a few cards but no cash.',
+      extra:'Kept safely with the cafeteria supervisor.',
+      contact:{ name:'Rahul Verma', email:'rahul.verma@itm.edu', phone:'+91 90000 11223' }, mine:false },
+    { type:'lost', name:'Black Wallet', category:'Wallet', color:'Black', location:'Cafeteria', date:isoDaysAgo(2),
+      description:'Lost my black leather wallet somewhere in the cafeteria during lunch. It had my library card inside.',
+      extra:'Initials "A.K." written in silver marker inside the fold.',
+      contact:{ name:'Ananya Kapoor', email:'ananya.kapoor@itm.edu', phone:'+91 99887 76655' }, mine:false },
+    { type:'lost', name:'Blue Water Bottle', category:'Bottle', color:'Blue', location:'Sports Arena', date:isoDaysAgo(4),
+      description:'Blue stainless steel water bottle with a black lid. Left it near the basketball court.',
+      extra:'Has a small dent near the base and a name sticker.',
+      contact:{ name:'Aarav Sharma', email:'aarav.sharma@itm.edu', phone:'+91 98765 43210' }, mine:true },
+    { type:'found', name:'Blue Steel Bottle', category:'Bottle', color:'Blue', location:'Sports Arena', date:isoDaysAgo(3),
+      description:'Found a blue steel water bottle with a black cap near the basketball court after practice.',
+      extra:'Kept with the sports coach.',
+      contact:{ name:'Neha Iyer', email:'neha.iyer@itm.edu', phone:'+91 90909 80808' }, mine:false },
+    { type:'found', name:'White Headphones', category:'Electronics', color:'White', location:'Newton Block', date:isoDaysAgo(1),
+      description:'White over-ear wireless headphones found on the last bench of a Newton Block classroom after the morning lecture.',
+      extra:'Submitted to the department office.',
+      contact:{ name:'Karan Desai', email:'karan.desai@itm.edu', phone:'+91 93456 78123' }, mine:false },
+    { type:'lost', name:'White Wireless Headphones', category:'Electronics', color:'White', location:'Newton Block', date:isoDaysAgo(2),
+      description:'Lost my white wireless headphones in Newton Block. They were in a small grey pouch.',
+      extra:'The right ear cup has a tiny scratch.',
+      contact:{ name:'Meera Nair', email:'meera.nair@itm.edu', phone:'+91 98111 22334' }, mine:false },
+    { type:'lost', name:'Scientific Calculator', category:'Electronics', color:'Grey', location:'Einstein Block', date:isoDaysAgo(5),
+      description:'Grey scientific calculator with a slide-on cover. Left behind after the maths mid-term exam.',
+      extra:'My roll number is written on the back with a permanent marker.',
+      contact:{ name:'Aarav Sharma', email:'aarav.sharma@itm.edu', phone:'+91 98765 43210' }, mine:true },
+    { type:'found', name:'Green Spiral Notebook', category:'Books & Notes', color:'Green', location:'Library', date:isoDaysAgo(2),
+      description:'Green spiral notebook with handwritten physics notes found on a reading table in the library.',
+      extra:'Handed to the library help desk.',
+      contact:{ name:'Sana Qureshi', email:'sana.qureshi@itm.edu', phone:'+91 97654 32109' }, mine:false },
+    { type:'lost', name:'College Backpack', category:'Bag', color:'Black', location:'College Campus Road', date:isoDaysAgo(6),
+      description:'Black college backpack with a laptop compartment. Lost while walking down the campus road.',
+      extra:'There is a red keychain shaped like a star attached to the zip.',
+      contact:{ name:'Vikram Rao', email:'vikram.rao@itm.edu', phone:'+91 96321 45678' }, mine:false },
+    { type:'found', name:'Silver USB Drive', category:'Electronics', color:'Silver', location:'Shannon Block', date:isoDaysAgo(1),
+      description:'Small silver USB flash drive found plugged into a lab computer in Shannon Block.',
+      extra:'Lab assistant is holding it.',
+      contact:{ name:'Ishita Bose', email:'ishita.bose@itm.edu', phone:'+91 90123 45678' }, mine:false }
+  ];
+
+  state.reports = [];
+  raw.forEach((item) => {
+    state.reports.push({
+      id: newId(item.type === 'lost' ? 'LST' : 'FND', state.reports),
+      status: 'open', image: '',
+      createdAt: Date.now() - Math.floor(Math.random() * 400) * 3600000,
+      ...item
+    });
+  });
+
+  const walletFound    = state.reports.find((r) => r.name === 'Black Leather Wallet');
+  const bottleFound    = state.reports.find((r) => r.name === 'Blue Steel Bottle');
+  const headphoneFound = state.reports.find((r) => r.name === 'White Headphones');
+
+  state.claims = [];
+  if (walletFound) {
+    state.claims.push({
+      id: newId('CLM', state.claims), reportId: walletFound.id,
+      claimantName: 'Ananya Kapoor', studentId: 'CS21B1043',
+      reason: 'This looks like the wallet I lost in the cafeteria on the same day.',
+      verification: 'The wallet has my library card inside and the initials A.K. in silver marker.',
+      status: 'pending', createdAt: Date.now() - 3 * 3600000, mine: false
+    });
+  }
+  if (bottleFound) {
+    state.claims.push({
+      id: newId('CLM', state.claims), reportId: bottleFound.id,
+      claimantName: 'Aarav Sharma', studentId: 'ME22B0177',
+      reason: 'My blue bottle went missing at the Sports Arena that week.',
+      verification: 'There is a dent near the base and my name sticker is partially peeled off.',
+      status: 'pending', createdAt: Date.now() - 26 * 3600000, mine: false
+    });
+  }
+  if (headphoneFound) {
+    const claim = {
+      id: newId('CLM', state.claims), reportId: headphoneFound.id,
+      claimantName: 'Meera Nair', studentId: 'EC20B0092',
+      reason: 'I lost identical white headphones in the same block.',
+      verification: 'The right ear cup has a small scratch and the pouch is grey.',
+      status: 'approved', createdAt: Date.now() - 50 * 3600000,
+      decidedAt: Date.now() - 42 * 3600000, mine: false
+    };
+    state.claims.push(claim);
+    headphoneFound.status = 'returned';
+    state.handovers = [{
+      id: newId('HND', []), reportId: headphoneFound.id, claimId: claim.id,
+      itemName: headphoneFound.name, ownerName: claim.claimantName,
+      finderName: headphoneFound.contact.name, status: 'completed',
+      createdAt: Date.now() - 41 * 3600000, completedAt: Date.now() - 40 * 3600000
+    }];
+  } else {
+    state.handovers = [];
+  }
+
+  state.notifs = [
+    { id: newId('NTF'), message: 'Welcome to Findora! Demo data for ITM Gwalior has been loaded.', kind: 'success', at: Date.now() - 60000, read: false }
+  ];
+
+  persist.reports(); persist.claims(); persist.handovers(); persist.notifs();
+}
+
+function resetDemoData() {
+  Object.values(KEYS).forEach((k) => { try { localStorage.removeItem(k); } catch (err) {} });
+  state.reports = []; state.claims = []; state.handovers = []; state.notifs = [];
+  seedDemoData();
+  try { localStorage.setItem(KEYS.seeded, '1'); } catch (err) {}
+  refreshAll();
+  toast('Demo data has been reset.', 'success');
+  pushNotification('Demo data was reset.', 'warn');
+}
+
+function toast(message, kind = 'success') {
+  const stack = $('#toastStack'); if (!stack) return;
+  const icons = { success: '✅', error: '⛔', warn: '⚠️', info: 'ℹ️' };
+  const el = document.createElement('div');
+  el.className = 'toast ' + kind;
+  el.innerHTML = '<span>' + (icons[kind] || icons.info) + '</span><span>' + escapeHtml(message) + '</span>';
+  stack.appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, 3400);
+}
+
+function pushNotification(message, kind = 'info') {
+  state.notifs.unshift({ id: newId('NTF'), message, kind, at: Date.now(), read: false });
+  state.notifs = state.notifs.slice(0, 40);
+  persist.notifs(); renderNotifications();
+}
+
+function renderNotifications() {
+  const badge = $('#notifBadge'), panel = $('#notifPanel');
+  if (!badge || !panel) return;
+  const unread = state.notifs.filter((n) => !n.read).length;
+  badge.textContent = unread;
+  badge.classList.toggle('hidden', unread === 0);
+  const items = state.notifs.length
+    ? state.notifs.map((n) =>
+        '<div class="notif ' + (n.read ? '' : 'unread') + '">' +
+          '<span class="notif-dot ' + escapeHtml(n.kind) + '"></span>' +
+          '<div><p>' + escapeHtml(n.message) + '</p><small>' + timeAgo(n.at) + '</small></div></div>').join('')
+    : '<p class="empty-mini">No notifications yet.</p>';
+  panel.innerHTML =
+    '<div class="notif-head"><strong>Notifications</strong>' +
+    '<button class="link-btn" id="clearNotifs">Clear all</button></div>' +
+    '<div class="notif-list">' + items + '</div>';
+  const clearBtn = $('#clearNotifs');
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    state.notifs = []; persist.notifs(); renderNotifications();
+    toast('Notifications cleared.', 'info');
+  });
+}
+
+function openModal({ title, body, footer = '', wide = false, onClose = null }) {
+  const backdrop = document.createElement('div');
+  backdrop.className = 'modal-backdrop';
+  backdrop.innerHTML =
+    '<div class="modal ' + (wide ? 'wide' : '') + '" role="dialog" aria-modal="true">' +
+      '<div class="modal-head"><h3>' + escapeHtml(title) + '</h3>' +
+        '<button class="icon-btn modal-close" aria-label="Close">✕</button></div>' +
+      '<div class="modal-body">' + body + '</div>' +
+      (footer ? '<div class="modal-foot">' + footer + '</div>' : '') +
+    '</div>';
+  document.body.appendChild(backdrop);
+  requestAnimationFrame(() => backdrop.classList.add('show'));
+  let closed = false;
+  const close = () => {
+    if (closed) return; closed = true;
+    backdrop.classList.remove('show');
+    setTimeout(() => backdrop.remove(), 220);
+    if (typeof onClose === 'function') onClose();
+  };
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+  const closeBtn = $('.modal-close', backdrop);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', function esc(e) {
+    if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
+  });
+  return { el: backdrop, close };
+}
+
+function confirmDialog({ title = 'Are you sure?', message = '', confirmText = 'Confirm', cancelText = 'Cancel', danger = false } = {}) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const modal = openModal({
+      title,
+      body: '<p class="confirm-msg">' + escapeHtml(message) + '</p>',
+      footer:
+        '<button class="btn btn-outline" data-x="cancel">' + escapeHtml(cancelText) + '</button>' +
+        '<button class="btn ' + (danger ? 'btn-danger' : 'btn-primary') + '" data-x="ok">' + escapeHtml(confirmText) + '</button>',
+      onClose: () => { if (!settled) { settled = true; resolve(false); } }
+    });
+    modal.el.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-x]');
+      if (!btn || settled) return;
+      settled = true;
+      resolve(btn.dataset.x === 'ok');
+      modal.close();
+    });
+  });
+}
+
+const STOPWORDS = new Set([
+  'the','a','an','of','my','in','on','at','with','and','is','it','was','were',
+  'to','for','near','from','this','that','has','have','had','but','or','i','me',
+  'we','our','found','lost','item','some','very','there','their','its','as','by','be','been'
+]);
+
+function normalize(text) {
+  return String(text || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function tokenize(text) {
+  return normalize(text).split(' ').filter((t) => t.length > 1 && !STOPWORDS.has(t));
+}
+function diceTokens(a, b) {
+  const A = new Set(tokenize(a)), B = new Set(tokenize(b));
+  if (!A.size || !B.size) return 0;
+  let inter = 0; A.forEach((t) => { if (B.has(t)) inter++; });
+  return (2 * inter) / (A.size + B.size);
+}
+function bigramSimilarity(a, b) {
+  const s1 = normalize(a).replace(/\s+/g, ''), s2 = normalize(b).replace(/\s+/g, '');
+  if (!s1 || !s2) return 0;
+  if (s1 === s2) return 1;
+  const bigrams = (s) => {
+    const m = new Map();
+    for (let i = 0; i < s.length - 1; i++) { const g = s.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); }
+    return m;
+  };
+  const m1 = bigrams(s1), m2 = bigrams(s2);
+  let inter = 0;
+  m1.forEach((c, g) => { if (m2.has(g)) inter += Math.min(c, m2.get(g)); });
+  const n1 = Math.max(s1.length - 1, 0), n2 = Math.max(s2.length - 1, 0);
+  return (n1 + n2) ? (2 * inter) / (n1 + n2) : 0;
+}
+function nameSimilarity(a, b) {
+  const A = normalize(a), B = normalize(b);
+  if (!A || !B) return 0;
+  if (A === B) return 1;
+  let s = Math.max(diceTokens(a, b), bigramSimilarity(a, b));
+  if (A.includes(B) || B.includes(A)) s = Math.max(s, 0.88);
+  return Math.min(s, 1);
+}
+
+const COLOR_GROUPS = [
+  ['black','dark','charcoal','jet'], ['white','ivory','cream','light'],
+  ['grey','gray','silver','ash'], ['blue','navy','sky','azure','indigo'],
+  ['red','maroon','crimson','scarlet'], ['green','olive','emerald','mint'],
+  ['yellow','gold','golden','amber'], ['brown','tan','beige','khaki'],
+  ['pink','magenta','rose'], ['purple','violet','lavender'], ['orange','rust','copper']
+];
+function colorGroup(word) { for (const g of COLOR_GROUPS) if (g.includes(word)) return g[0]; return word; }
+function colorSimilarity(a, b) {
+  const A = normalize(a), B = normalize(b);
+  if (!A || !B) return 0;
+  if (A === B) return 1;
+  if (A.includes(B) || B.includes(A)) return 0.88;
+  if (colorGroup(A) === colorGroup(B)) return 0.72;
+  return 0;
+}
+function locationSimilarity(a, b) {
+  const A = normalize(a), B = normalize(b);
+  if (!A || !B) return 0;
+  if (A === B) return 1;
+  if (A.includes(B) || B.includes(A)) return 0.9;
+  return Math.min(diceTokens(a, b), 0.9);
+}
+function dateSimilarity(a, b) {
+  const d = daysBetween(a, b);
+  if (d === null) return 0;
+  if (d === 0) return 1;
+  if (d <= 1) return 0.9;
+  if (d <= 3) return 0.75;
+  if (d <= 7) return 0.5;
+  if (d <= 14) return 0.25;
+  return 0;
+}
+function jaccardSimilarity(a, b) {
+  const A = new Set(tokenize(a)), B = new Set(tokenize(b));
+  if (!A.size || !B.size) return 0;
+  let inter = 0; A.forEach((t) => { if (B.has(t)) inter++; });
+  return inter / (A.size + B.size - inter);
+}
+function reasonText(part, lost, found) {
+  switch (part.key) {
+    case 'name': return 'Item names look similar (“' + lost.name + '” ↔ “' + found.name + '”)';
+    case 'category': return 'Same category (' + lost.category + ')';
+    case 'color': return 'Similar colour (' + lost.color + ' ↔ ' + found.color + ')';
+    case 'location': return 'Nearby location (' + lost.location + ' ↔ ' + found.location + ')';
+    case 'date': return 'Dates are close (' + fmtDate(lost.date) + ' ↔ ' + fmtDate(found.date) + ')';
+    default: return 'Descriptions share keywords';
+  }
+}
+function differenceText(part, lost, found) {
+  switch (part.key) {
+    case 'name': return 'Different item names (“' + lost.name + '” vs “' + found.name + '”)';
+    case 'category': return 'Different categories (' + lost.category + ' vs ' + found.category + ')';
+    case 'color': return 'Different colours (' + (lost.color || 'not given') + ' vs ' + (found.color || 'not given') + ')';
+    case 'location': return 'Different locations (' + lost.location + ' vs ' + found.location + ')';
+    case 'date': { const d = daysBetween(lost.date, found.date); return 'Dates differ by ' + (d === null ? 'an unknown amount' : d + ' day(s)'); }
+    default: return 'Descriptions do not share many keywords';
+  }
+}
+function scorePair(lost, found) {
+  const parts = [
+    { key:'name', label:'Item name', weight:30, sim:nameSimilarity(lost.name, found.name) },
+    { key:'category', label:'Category', weight:20, sim:(normalize(lost.category) === normalize(found.category) && lost.category) ? 1 : 0 },
+    { key:'color', label:'Colour', weight:15, sim:colorSimilarity(lost.color, found.color) },
+    { key:'location', label:'Location', weight:15, sim:locationSimilarity(lost.location, found.location) },
+    { key:'date', label:'Date', weight:10, sim:dateSimilarity(lost.date, found.date) },
+    { key:'description', label:'Description keywords', weight:10, sim:jaccardSimilarity(lost.description + ' ' + (lost.extra || ''), found.description + ' ' + (found.extra || '')) }
+  ];
+  const score = Math.round(parts.reduce((s, p) => s + p.weight * p.sim, 0));
+  const reasons = [], differences = [];
+  parts.forEach((p) => {
+    if (p.sim >= 0.6) reasons.push(reasonText(p, lost, found));
+    else if (p.sim < 0.35) differences.push(differenceText(p, lost, found));
+  });
+  return { score, parts, reasons, differences };
+}
+function computeMatches() {
+  const lostItems  = state.reports.filter((r) => r.type === 'lost'  && r.status === 'open');
+  const foundItems = state.reports.filter((r) => r.type === 'found' && r.status === 'open');
+  const results = [];
+  lostItems.forEach((lost) => {
+    foundItems.forEach((found) => {
+      const s = scorePair(lost, found);
+      if (s.score > 0) results.push({ lost, found, score:s.score, parts:s.parts, reasons:s.reasons, differences:s.differences });
+    });
+  });
+  results.sort((a, b) => b.score - a.score);
+  state.matches = results;
+  return results;
+}
+function bestMatchScore(report) {
+  let best = 0;
+  state.matches.forEach((m) => {
+    if (m.lost.id === report.id || m.found.id === report.id) best = Math.max(best, m.score);
+  });
+  return best;
+}
+
+const VIEW_META = {
+  dashboard:'Home', 'report-lost':'Report Lost Item', 'report-found':'Report Found Item',
+  matches:'Smart Matches', browse:'Browse Items', 'my-reports':'My Reports',
+  handover:'Handover Desk', 'track-claim':'Track Claim', admin:'Admin Demo'
+};
+
+function ringColor(score) {
+  if (score >= 75) return '#10b981';
+  if (score >= 55) return '#3b82f6';
+  return '#f59e0b';
+}
+function statusChip(status) {
+  const map = {
+    open:'chip-open', claimed:'chip-claimed', returned:'chip-returned', removed:'chip-removed',
+    pending:'chip-pending', approved:'chip-approved', rejected:'chip-rejected'
+  };
+  const label = status === 'claimed' ? 'claimed · awaiting handover' : status;
+  return '<span class="chip ' + (map[status] || 'chip-open') + '">' + escapeHtml(label) + '</span>';
+}
+function emptyState(emoji, title, message) {
+  return '<div class="empty"><span class="emoji">' + emoji + '</span><h4>' + escapeHtml(title) + '</h4><p>' + escapeHtml(message) + '</p></div>';
+}
+function thumbMarkup(report, extraClass = '') {
+  if (report.image) return '<div class="' + extraClass + '"><img src="' + escapeHtml(report.image) + '" alt="' + escapeHtml(report.name) + '"></div>';
+  return '<div class="' + extraClass + '">' + (CATEGORY_ICON[report.category] || '📦') + '</div>';
+}
+function itemCardHTML(report) {
+  const isLost = report.type === 'lost';
+  return '<article class="item-card">' +
+    '<div class="thumb">' +
+      (report.image
+        ? '<img src="' + escapeHtml(report.image) + '" alt="' + escapeHtml(report.name) + '">'
+        : '<span class="thumb-ico">' + (CATEGORY_ICON[report.category] || '📦') + '</span>') +
+      '<span class="tag ' + (isLost ? 'tag-lost' : 'tag-found') + '">' + (isLost ? 'LOST' : 'FOUND') + '</span>' +
+    '</div>' +
+    '<div class="item-body">' +
+      '<h4>' + escapeHtml(report.name) + '</h4>' +
+      '<p class="item-meta">' + (CATEGORY_ICON[report.category] || '📦') + ' ' + escapeHtml(report.category) + ' · ' + escapeHtml(report.color || '—') + '</p>' +
+      '<p class="item-meta">📍 ' + escapeHtml(report.location) + '</p>' +
+      '<p class="item-meta">🗓️ ' + fmtDate(report.date) + '</p>' +
+      '<div class="item-foot">' +
+        '<span class="rid">' + escapeHtml(report.id) + '</span>' +
+        '<button class="btn btn-sm btn-outline" data-action="view-item" data-id="' + escapeHtml(report.id) + '">View</button>' +
+      '</div>' +
+    '</div></article>';
+}
+function listRowHTML(report, sideExtra = '') {
+  const isLost = report.type === 'lost';
+  return '<div class="row" data-action="view-item" data-id="' + escapeHtml(report.id) + '" style="cursor:pointer">' +
+    thumbMarkup(report, 'row-thumb') +
+    '<div class="row-main">' +
+      '<strong>' + (isLost ? '📌 ' : '📦 ') + escapeHtml(report.name) + '</strong>' +
+      '<small>' + escapeHtml(report.location) + ' · ' + fmtDate(report.date) + ' · ' + escapeHtml(report.category) + '</small>' +
+    '</div>' +
+    '<div class="row-side">' +
+      '<span class="chip ' + (isLost ? 'chip-open' : 'chip-returned') + '">' + (isLost ? 'Lost' : 'Found') + '</span>' +
+      (report.status !== 'open' ? statusChip(report.status) : '') + sideExtra +
+    '</div></div>';
+}
+function statCard(icon, value, label, variant) {
+  return '<div class="stat"><div class="stat-ico ' + (variant || '') + '">' + icon + '</div>' +
+    '<div><div class="stat-val">' + value + '</div><div class="stat-lbl">' + escapeHtml(label) + '</div></div></div>';
+}
+
+function renderDashboard() {
+  const active = state.reports.filter((r) => r.status !== 'removed');
+  const lostCount = active.filter((r) => r.type === 'lost').length;
+  const foundCount = active.filter((r) => r.type === 'found').length;
+  const returnedCount = active.filter((r) => r.status === 'returned').length;
+  const pendingClaims = state.claims.filter((c) => c.status === 'pending').length;
+
+  $('#statsGrid').innerHTML =
+    statCard('📌', lostCount, 'Lost items reported', '') +
+    statCard('📦', foundCount, 'Found items reported', 'purple') +
+    statCard('✅', returnedCount, 'Successfully returned', 'ok') +
+    statCard('🎫', pendingClaims, 'Pending claims', 'warn');
+
+  const alertEl = $('#handoverAlert');
+  const awaiting = state.handovers.filter((h) => h.status === 'awaiting_handover');
+  alertEl.innerHTML = awaiting.length
+    ? '<div class="card" style="border-left:4px solid var(--warn);display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:22px">' +
+        '<div style="font-size:1.6rem">🔐</div>' +
+        '<div style="flex:1;min-width:200px">' +
+          '<strong style="font-size:.94rem">' + awaiting.length + ' handover' + (awaiting.length > 1 ? 's' : '') + ' waiting to be verified</strong>' +
+          '<p class="hint">A claim has been approved. Show the QR at handover to complete the return.</p>' +
+        '</div>' +
+        '<button class="btn btn-primary btn-sm" data-view="handover">Open Handover Desk →</button>' +
+      '</div>'
+    : '';
+
+  const recent = active.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 5);
+  $('#recentList').innerHTML = recent.length
+    ? recent.map((r) => listRowHTML(r)).join('')
+    : emptyState('🗂️', 'No reports yet', 'Be the first to report a lost or found item on campus.');
+
+  const top = state.matches.filter((m) => m.score >= MIN_MATCH_SCORE).slice(0, 4);
+  $('#dashMatches').innerHTML = top.length
+    ? top.map((m) =>
+        '<div class="row" data-action="open-match" data-lost="' + escapeHtml(m.lost.id) + '" data-found="' + escapeHtml(m.found.id) + '" style="cursor:pointer">' +
+          '<div class="score-ring" style="--p:' + m.score + ';--ring:' + ringColor(m.score) + ';width:46px;height:46px">' +
+            '<span style="width:35px;height:35px;font-size:.72rem">' + m.score + '%</span>' +
+          '</div>' +
+          '<div class="row-main"><strong>' + escapeHtml(m.lost.name) + ' ↔ ' + escapeHtml(m.found.name) + '</strong>' +
+            '<small>' + escapeHtml(m.lost.location) + ' · ' + fmtDate(m.lost.date) + '</small></div>' +
+          '<div class="row-side"><span class="chip chip-open">View</span></div></div>').join('')
+    : emptyState('🧠', 'No matches yet', 'When a lost and a found report look similar, they will appear here.');
+}
+
+const browseFilters = { q: '', category: '', type: '', location: '', sort: 'newest', minMatch: 0 };
+
+function renderBrowse() {
+  const q = normalize(browseFilters.q);
+  let items = state.reports.filter((r) => r.status !== 'removed');
+  if (q) {
+    items = items.filter((r) =>
+      normalize(r.name).includes(q) || normalize(r.description).includes(q) ||
+      normalize(r.category).includes(q) || normalize(r.location).includes(q) ||
+      normalize(r.color).includes(q));
+  }
+  if (browseFilters.category) items = items.filter((r) => r.category === browseFilters.category);
+  if (browseFilters.type) items = items.filter((r) => r.type === browseFilters.type);
+  if (browseFilters.location) items = items.filter((r) => r.location === browseFilters.location);
+  if (Number(browseFilters.minMatch) > 0) items = items.filter((r) => bestMatchScore(r) >= Number(browseFilters.minMatch));
+  switch (browseFilters.sort) {
+    case 'oldest': items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); break;
+    case 'name': items.sort((a, b) => a.name.localeCompare(b.name)); break;
+    case 'match': items.sort((a, b) => bestMatchScore(b) - bestMatchScore(a)); break;
+    default: items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+  $('#browseResults').innerHTML = items.length
+    ? '<div class="card-grid">' + items.map(itemCardHTML).join('') + '</div>'
+    : emptyState('🔍', 'No results found', 'Try a different keyword, or clear the filters to see every report.');
+}
+
+function renderMatches() {
+  const t = state.matchThreshold;
+  $('#matchThresholdVal').textContent = t + '%';
+  $('#matchThreshold').value = t;
+  let matches = state.matches.filter((m) => m.score >= t);
+  if (state.matchCategoryFilter) matches = matches.filter((m) => m.lost.category === state.matchCategoryFilter || m.found.category === state.matchCategoryFilter);
+  matches = matches.slice(0, 40);
+  if (!matches.length) {
+    $('#matchesList').innerHTML = emptyState('🧠', 'No matches above this score',
+      'Lower the minimum score slider, or add more lost and found reports so the engine has more to compare.');
+    return;
+  }
+  $('#matchesList').innerHTML = matches.map((m) => {
+    const reasons = m.reasons.length
+      ? m.reasons.map((r) => '<div class="note-line yes">✔ ' + escapeHtml(r) + '</div>').join('')
+      : '<div class="note-line">No strong similarities detected.</div>';
+    const diffs = m.differences.length
+      ? m.differences.map((d) => '<div class="note-line no">✖ ' + escapeHtml(d) + '</div>').join('')
+      : '';
+    return '<article class="match-card">' +
+      '<div class="match-head">' +
+        '<div class="score-ring" style="--p:' + m.score + ';--ring:' + ringColor(m.score) + '"><span>' + m.score + '%</span></div>' +
+        '<div class="match-head-txt"><strong>' + escapeHtml(m.lost.name) + ' ↔ ' + escapeHtml(m.found.name) + '</strong>' +
+          '<p>Lost ' + escapeHtml(m.lost.id) + ' · Found ' + escapeHtml(m.found.id) + '</p></div>' +
+        '<div class="match-btns">' +
+          '<button class="btn btn-sm btn-outline" data-action="open-match" data-lost="' + escapeHtml(m.lost.id) + '" data-found="' + escapeHtml(m.found.id) + '">View details</button>' +
+          '<button class="btn btn-sm btn-primary" data-action="claim" data-id="' + escapeHtml(m.found.id) + '">Claim this item</button>' +
+        '</div></div>' +
+      '<div class="match-cols">' +
+        '<div class="match-col"><h5>📌 Lost report</h5><p><strong>' + escapeHtml(m.lost.name) + '</strong></p>' +
+          '<p>' + escapeHtml(m.lost.category) + ' · ' + escapeHtml(m.lost.color || '—') + '</p>' +
+          '<p>📍 ' + escapeHtml(m.lost.location) + '</p><p>🗓️ ' + fmtDate(m.lost.date) + '</p></div>' +
+        '<div class="match-col"><h5>📦 Found report</h5><p><strong>' + escapeHtml(m.found.name) + '</strong></p>' +
+          '<p>' + escapeHtml(m.found.category) + ' · ' + escapeHtml(m.found.color || '—') + '</p>' +
+          '<p>📍 ' + escapeHtml(m.found.location) + '</p><p>🗓️ ' + fmtDate(m.found.date) + '</p></div>' +
+      '</div>' +
+      '<div class="match-notes">' + reasons + diffs + '</div></article>';
+  }).join('');
+}
+
+function renderMyReports() {
+  const mine = state.reports.filter((r) => r.mine && r.status !== 'removed').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const container = $('#myReportsList');
+  if (!mine.length) {
+    container.innerHTML = '<div class="card">' +
+      emptyState('🗂️', 'You have no reports yet', 'Reports you submit from this browser will appear here so you can edit, delete or mark them returned.') +
+      '<div style="text-align:center;margin-top:-14px;padding-bottom:16px"><button class="btn btn-primary" data-view="report-lost">Report a lost item</button></div></div>';
+    return;
+  }
+  container.innerHTML = '<p class="hint" style="margin-bottom:12px">ℹ️ Demo mode: some sample reports are pre-marked as yours so you can try editing, deleting and the handover flow.</p>' +
+    mine.map((r) => {
+      const relatedClaims = state.claims.filter((c) => c.reportId === r.id);
+      const handover = state.handovers.find((h) => h.reportId === r.id);
+      return '<div class="card" style="margin-bottom:14px">' +
+        '<div class="row" style="border:0;padding:0;background:none">' +
+          thumbMarkup(r, 'row-thumb') +
+          '<div class="row-main"><strong>' + (r.type === 'lost' ? '📌 ' : '📦 ') + escapeHtml(r.name) + '</strong>' +
+            '<small>' + escapeHtml(r.id) + ' · ' + escapeHtml(r.category) + ' · ' + escapeHtml(r.location) + ' · ' + fmtDate(r.date) + '</small></div>' +
+          '<div class="row-side"><span class="chip ' + (r.type === 'lost' ? 'chip-open' : 'chip-returned') + '">' + (r.type === 'lost' ? 'Lost' : 'Found') + '</span>' + statusChip(r.status) + '</div>' +
+        '</div>' +
+        (handover
+          ? '<div class="private-box" style="margin-top:12px;background:#f5f3ff;border-color:#d8ccff;color:#5b21b6">' +
+              '🔐 Handover ' + escapeHtml(handover.id) + ' — ' +
+              (handover.status === 'completed'
+                ? 'completed on ' + fmtDateTime(handover.completedAt) + ' ✅'
+                : 'awaiting verification. <button class="link-btn" data-action="open-handover" data-id="' + escapeHtml(handover.id) + '">Open handover →</button>') +
+            '</div>' : '') +
+        '<div class="td-actions" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">' +
+          '<button class="btn btn-sm btn-outline" data-action="view-item" data-id="' + escapeHtml(r.id) + '">View</button>' +
+          '<button class="btn btn-sm btn-outline" data-action="edit-report" data-id="' + escapeHtml(r.id) + '">Edit</button>' +
+          (r.status !== 'returned' ? '<button class="btn btn-sm btn-ok" data-action="mark-returned" data-id="' + escapeHtml(r.id) + '">Mark returned</button>' : '') +
+          '<button class="btn btn-sm btn-danger" data-action="delete-report" data-id="' + escapeHtml(r.id) + '">Delete</button>' +
+          '<button class="btn btn-sm btn-outline" data-action="view-report-claims" data-id="' + escapeHtml(r.id) + '">🎫 Claims (' + relatedClaims.length + ')</button>' +
+        '</div></div>';
+    }).join('');
+}
+
+function renderHandover() {
+  const pending = state.handovers.filter((h) => h.status === 'awaiting_handover').sort((a, b) => b.createdAt - a.createdAt);
+  const completed = state.handovers.filter((h) => h.status === 'completed').sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
+  $('#pendingHandoverCount').textContent = pending.length + ' pending';
+  $('#completedHandoverCount').textContent = completed.length + ' completed';
+  $('#pendingHandovers').innerHTML = pending.length
+    ? pending.map((h) => handoverCardHTML(h, false)).join('')
+    : emptyState('🔐', 'No handovers awaiting verification', 'Once a claim is approved, the handover QR will appear here.');
+  $('#completedHandovers').innerHTML = completed.length
+    ? completed.map((h) => handoverCardHTML(h, true)).join('')
+    : emptyState('✅', 'No completed handovers yet', 'Verified returns will be archived here as receipts.');
+}
+
+function handoverCardHTML(h, done) {
+  return '<div class="handover-card">' +
+    '<div class="hc-head"><div><strong>' + escapeHtml(h.itemName) + '</strong><p class="rid">' + escapeHtml(h.id) + '</p></div>' +
+      (done ? '<span class="chip chip-returned">Returned ✅</span>' : '<span class="chip chip-pending">Awaiting handover</span>') + '</div>' +
+    '<div class="hc-body">' +
+      '<p><span class="muted">Owner</span> ' + escapeHtml(h.ownerName) + '</p>' +
+      '<p><span class="muted">Finder</span> ' + escapeHtml(h.finderName) + '</p>' +
+      '<p><span class="muted">' + (done ? 'Completed' : 'Created') + '</span> ' + timeAgo(done ? h.completedAt : h.createdAt) + '</p>' +
+      (done ? '<p><span class="muted">Report</span> ' + escapeHtml(h.reportId) + '</p>' : '') +
+    '</div>' +
+    '<div class="hc-foot">' +
+      (done
+        ? '<button class="btn btn-sm btn-outline" data-action="view-receipt" data-id="' + escapeHtml(h.id) + '">🧾 View receipt</button>'
+        : '<button class="btn btn-sm btn-outline" data-action="open-handover" data-id="' + escapeHtml(h.id) + '">🔎 Show QR</button>' +
+          '<button class="btn btn-sm btn-primary" data-action="open-handover" data-id="' + escapeHtml(h.id) + '">🔐 Verify &amp; complete</button>') +
+    '</div></div>';
+}
+
+function renderTrackClaim() {
+  const myClaims = state.claims.filter((c) => c.mine).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  $('#myClaimsList').innerHTML = myClaims.length
+    ? myClaims.map((c) => {
+        const report = state.reports.find((r) => r.id === c.reportId);
+        return '<div class="row" data-action="track-claim-id" data-id="' + escapeHtml(c.id) + '" style="cursor:pointer">' +
+          '<div class="row-thumb">🎫</div>' +
+          '<div class="row-main"><strong>' + escapeHtml(c.id) + ' · ' + escapeHtml(report ? report.name : 'Item removed') + '</strong>' +
+            '<small>Submitted ' + timeAgo(c.createdAt) + '</small></div>' +
+          '<div class="row-side">' + statusChip(c.status) + '</div></div>';
+      }).join('')
+    : emptyState('🎫', 'No claims submitted yet', 'When you claim a found item, your claim ID will appear here so you can track it.');
+}
+
+function renderClaimStatus(claim) {
+  const report = state.reports.find((r) => r.id === claim.reportId);
+  const handover = state.handovers.find((h) => h.claimId === claim.id);
+  const stepState = (step) => {
+    if (claim.status === 'rejected') {
+      if (step === 'submitted' || step === 'review') return 'done';
+      return 'fail';
+    }
+    if (claim.status === 'approved') return 'done';
+    if (step === 'submitted') return 'done';
+    return 'active';
+  };
+  return '<div class="card" style="box-shadow:none;border:1px solid var(--line)">' +
+    '<div class="card-head"><h3>🎫 ' + escapeHtml(claim.id) + '</h3>' + statusChip(claim.status) + '</div>' +
+    '<p style="font-size:.86rem;color:var(--ink-2)">Item: <strong>' + escapeHtml(report ? report.name : 'Report no longer available') + '</strong>' +
+      (report ? ' <span class="rid">(' + escapeHtml(report.id) + ')</span>' : '') + '</p>' +
+    '<p style="font-size:.81rem;color:var(--muted);margin-top:4px">Claimant: ' + escapeHtml(claim.claimantName) + ' · Student ID: ' + escapeHtml(claim.studentId) + '</p>' +
+    '<div class="timeline">' +
+      '<div class="tl-step ' + stepState('submitted') + '"><div class="tl-dot">✓</div>' +
+        '<div class="tl-txt"><strong>Claim submitted</strong><small>' + timeAgo(claim.createdAt) + '</small></div></div>' +
+      '<div class="tl-step ' + stepState('review') + '"><div class="tl-dot">' + (claim.status === 'pending' ? '•' : '✓') + '</div>' +
+        '<div class="tl-txt"><strong>Under review</strong><small>' + (claim.status === 'pending' ? 'The finder or an admin is reviewing your claim.' : 'Review completed.') + '</small></div></div>' +
+      '<div class="tl-step ' + stepState('final') + '"><div class="tl-dot">' + (claim.status === 'pending' ? '' : claim.status === 'approved' ? '✓' : '✕') + '</div>' +
+        '<div class="tl-txt"><strong>' + (claim.status === 'pending' ? 'Awaiting decision' : claim.status === 'approved' ? 'Claim approved' : 'Claim rejected') + '</strong>' +
+        '<small>' + (claim.decidedAt ? timeAgo(claim.decidedAt) : 'Not decided yet') + '</small></div></div>' +
+    '</div>' +
+    (handover
+      ? '<div class="private-box" style="margin-top:14px;background:#f5f3ff;border-color:#d8ccff;color:#5b21b6">' +
+          '🔐 Handover ' + escapeHtml(handover.id) + ' — ' +
+          (handover.status === 'completed'
+            ? 'completed on ' + fmtDateTime(handover.completedAt) + ' ✅'
+            : '<button class="link-btn" data-action="open-handover" data-id="' + escapeHtml(handover.id) + '">Open QR handover →</button>') +
+        '</div>' : '') +
+  '</div>';
+}
+
+function renderAdmin() {
+  const activeReports = state.reports.filter((r) => r.status !== 'removed');
+  const pendingClaims = state.claims.filter((c) => c.status === 'pending').length;
+  const awaitingHandovers = state.handovers.filter((h) => h.status === 'awaiting_handover').length;
+  const completedHandovers = state.handovers.filter((h) => h.status === 'completed').length;
+  $('#adminStats').innerHTML =
+    statCard('📋', activeReports.length, 'Total reports', '') +
+    statCard('⏳', pendingClaims, 'Pending claims', 'warn') +
+    statCard('🔐', awaitingHandovers, 'Awaiting handover', 'purple') +
+    statCard('✅', completedHandovers, 'Completed handovers', 'ok');
+
+  const sortedReports = activeReports.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  $('#adminReportsBody').innerHTML = sortedReports.length
+    ? sortedReports.map((r) =>
+        '<tr><td class="rid">' + escapeHtml(r.id) + '</td>' +
+          '<td><span class="chip ' + (r.type === 'lost' ? 'chip-open' : 'chip-returned') + '">' + (r.type === 'lost' ? 'Lost' : 'Found') + '</span></td>' +
+          '<td><strong>' + escapeHtml(r.name) + '</strong><br><small style="color:var(--muted)">' + escapeHtml(r.category) + '</small></td>' +
+          '<td>' + escapeHtml(r.location) + '</td><td>' + fmtDate(r.date) + '</td>' +
+          '<td>' + statusChip(r.status) + '</td>' +
+          '<td><div class="td-actions">' +
+            '<button class="btn btn-sm btn-outline" data-action="view-item" data-id="' + escapeHtml(r.id) + '">View</button>' +
+            (r.status !== 'returned' ? '<button class="btn btn-sm btn-ok" data-action="mark-returned" data-id="' + escapeHtml(r.id) + '">Returned</button>' : '') +
+            '<button class="btn btn-sm btn-danger" data-action="delete-report" data-id="' + escapeHtml(r.id) + '">Remove</button>' +
+          '</div></td></tr>').join('')
+    : '<tr><td colspan="7"><div class="empty"><span class="emoji">📋</span><h4>No reports</h4><p>Nothing to moderate right now.</p></div></td></tr>';
+  $('#adminReportCount').textContent = sortedReports.length + ' report(s)';
+
+  const sortedClaims = state.claims.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  $('#adminClaimsBody').innerHTML = sortedClaims.length
+    ? sortedClaims.map((c) => {
+        const report = state.reports.find((r) => r.id === c.reportId);
+        return '<tr><td class="rid">' + escapeHtml(c.id) + '</td>' +
+          '<td>' + escapeHtml(report ? report.name : 'Removed item') + '<br><small style="color:var(--muted)">' + escapeHtml(c.reportId) + '</small></td>' +
+          '<td>' + escapeHtml(c.claimantName) + '</td><td>' + escapeHtml(c.studentId) + '</td>' +
+          '<td>' + statusChip(c.status) + '</td>' +
+          '<td><div class="td-actions">' +
+            '<button class="btn btn-sm btn-outline" data-action="view-claim" data-id="' + escapeHtml(c.id) + '">Details</button>' +
+            (c.status === 'pending'
+              ? '<button class="btn btn-sm btn-ok" data-action="approve-claim" data-id="' + escapeHtml(c.id) + '">Approve</button>' +
+                '<button class="btn btn-sm btn-danger" data-action="reject-claim" data-id="' + escapeHtml(c.id) + '">Reject</button>'
+              : '') +
+          '</div></td></tr>';
+      }).join('')
+    : '<tr><td colspan="6"><div class="empty"><span class="emoji">🎫</span><h4>No claims</h4><p>No claim requests have been submitted yet.</p></div></td></tr>';
+  $('#adminClaimCount').textContent = sortedClaims.length + ' claim(s)';
+
+  const sortedHandovers = state.handovers.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  $('#adminHandoversBody').innerHTML = sortedHandovers.length
+    ? sortedHandovers.map((h) =>
+        '<tr><td class="rid">' + escapeHtml(h.id) + '</td>' +
+          '<td>' + escapeHtml(h.itemName) + '</td>' +
+          '<td>' + escapeHtml(h.ownerName) + '</td>' +
+          '<td>' + escapeHtml(h.finderName) + '</td>' +
+          '<td>' + (h.status === 'completed' ? '<span class="chip chip-returned">Completed</span>' : '<span class="chip chip-pending">Awaiting</span>') + '</td>' +
+          '<td>' + (h.completedAt ? fmtDateTime(h.completedAt) : '—') + '</td>' +
+          '<td><button class="btn btn-sm btn-outline" data-action="' + (h.status === 'completed' ? 'view-receipt' : 'open-handover') + '" data-id="' + escapeHtml(h.id) + '">' +
+            (h.status === 'completed' ? 'Receipt' : 'Open') + '</button></td></tr>').join('')
+    : '<tr><td colspan="7"><div class="empty"><span class="emoji">🔐</span><h4>No handovers</h4><p>Handover records appear once a claim is approved.</p></div></td></tr>';
+  $('#adminHandoverCount').textContent = sortedHandovers.length + ' record(s)';
+}
+
+function refreshAll() {
+  computeMatches();
+  renderCurrentView();
+  renderNotifications();
+  const mBadge = $('#navMatchCount');
+  if (mBadge) mBadge.textContent = state.matches.filter((m) => m.score >= MIN_MATCH_SCORE).length;
+  const hBadge = $('#navHandoverCount');
+  if (hBadge) hBadge.textContent = state.handovers.filter((h) => h.status === 'awaiting_handover').length;
+}
+
+function renderCurrentView() {
+  switch (state.view) {
+    case 'dashboard': renderDashboard(); break;
+    case 'matches': renderMatches(); break;
+    case 'browse': renderBrowse(); break;
+    case 'my-reports': renderMyReports(); break;
+    case 'handover': renderHandover(); break;
+    case 'track-claim': renderTrackClaim(); break;
+    case 'admin': renderAdmin(); break;
+    default: break;
+  }
+}
+
+function navigate(view) {
+  if (!VIEW_META[view]) view = 'dashboard';
+  state.view = view;
+  $$('.view').forEach((s) => s.classList.toggle('active', s.id === 'view-' + view));
+  $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+  $('#pageTitle').textContent = VIEW_META[view];
+  closeSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderCurrentView();
+  renderNotifications();
+}
+
+function openSidebar() { $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); }
+function closeSidebar() { $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
+
+function renderQRCode(container, text) {
+  if (!container) return;
+  container.innerHTML = '';
+  try {
+    if (typeof qrcode === 'function') {
+      const qr = qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      container.innerHTML = qr.createSvgTag(4, 2);
+      return;
+    }
+  } catch (err) { console.warn('[Findora] QR generation failed, using fallback.', err); }
+  drawFallbackQR(container, text);
+}
+
+function drawFallbackQR(container, text) {
+  const size = 220, N = 33, cell = size / N;
+  const canvas = document.createElement('canvas');
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size);
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  let seed = h || 1;
+  const rand = () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; };
+  ctx.fillStyle = '#0b1226';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (rand() > 0.52) ctx.fillRect(x * cell, y * cell, cell + 0.6, cell + 0.6);
+  const finder = (ox, oy) => {
+    ctx.fillStyle = '#fff'; ctx.fillRect(ox * cell, oy * cell, 7 * cell, 7 * cell);
+    ctx.fillStyle = '#0b1226'; ctx.fillRect(ox * cell, oy * cell, 7 * cell, 7 * cell);
+    ctx.fillStyle = '#fff'; ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 5 * cell, 5 * cell);
+    ctx.fillStyle = '#0b1226'; ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell);
+  };
+  finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+  container.appendChild(canvas);
+}
+
+function handoverPayload(h) {
+  return 'FINDORA-HANDOVER|' + h.id + '|' + h.reportId + '|' + h.claimId + '|' + h.createdAt;
+}
+
+function createHandover(report, claim) {
+  let h = state.handovers.find((x) => x.claimId === claim.id);
+  if (h) return h;
+  h = {
+    id: newId('HND', state.handovers), reportId: report.id, claimId: claim.id,
+    itemName: report.name, ownerName: claim.claimantName,
+    finderName: (report.contact && report.contact.name) || 'Finder',
+    status: 'awaiting_handover', createdAt: Date.now(), completedAt: null
+  };
+  state.handovers.push(h);
+  persist.handovers();
+  return h;
+}
+
+function openHandoverModal(handoverId) {
+  const h = state.handovers.find((x) => x.id === handoverId);
+  if (!h) { toast('Handover not found.', 'error'); return; }
+  if (h.status === 'completed') { openReceiptModal(h.id); return; }
+  const report = state.reports.find((r) => r.id === h.reportId);
+  const body =
+    '<div class="handover-grid">' +
+      '<div class="qr-box">' +
+        '<div class="qr-target" id="qrTarget"></div>' +
+        '<p class="qr-caption">Handover ID</p>' +
+        '<p class="qr-id">' + escapeHtml(h.id) + '</p>' +
+        '<button class="btn btn-sm btn-outline btn-block" data-act="copy">📋 Copy handover ID</button>' +
+        '<div class="qr-warning">⚠️ Demo QR — a real deployment must validate codes on a server.</div>' +
+      '</div>' +
+      '<div>' +
+        '<h4 style="font-size:1.05rem;margin-bottom:4px">' + escapeHtml(h.itemName) + '</h4>' +
+        '<p class="hint">Report ' + escapeHtml(h.reportId) + ' · Claim ' + escapeHtml(h.claimId) + '</p>' +
+        '<dl class="kv">' +
+          '<dt>Owner</dt><dd>' + escapeHtml(h.ownerName) + '</dd>' +
+          '<dt>Finder</dt><dd>' + escapeHtml(h.finderName) + '</dd>' +
+          '<dt>Created</dt><dd>' + timeAgo(h.createdAt) + '</dd>' +
+        '</dl>' +
+        '<div class="section-title">Handover verification</div>' +
+        '<p class="hint" style="margin-bottom:10px">The finder scans the QR (or types the handover ID) and both sides confirm. Only then is the item marked returned.</p>' +
+        '<form id="handoverForm">' +
+          '<div class="field"><label for="handoverCode">Handover ID</label>' +
+            '<input id="handoverCode" name="code" type="text" value="' + escapeHtml(h.id) + '" placeholder="HND-XXXXX">' +
+            '<small class="err" data-err="code"></small></div>' +
+          '<label class="check"><input type="checkbox" name="ownerOk"> Owner confirms ownership was verified</label>' +
+          '<label class="check"><input type="checkbox" name="finderOk"> Finder confirms the item was handed over</label>' +
+        '</form>' +
+      '</div>' +
+    '</div>';
+  const footer =
+    '<button class="btn btn-outline" data-act="close">Cancel</button>' +
+    '<button class="btn btn-primary" data-act="complete">🔓 Complete handover</button>';
+  const modal = openModal({ title: '🔐 Handover verification', body, footer, wide: true });
+  renderQRCode($('#qrTarget', modal.el), handoverPayload(h));
+  const form = $('#handoverForm', modal.el);
+  modal.el.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    if (btn.dataset.act === 'close') { modal.close(); return; }
+    if (btn.dataset.act === 'copy') { copyToClipboard(h.id); return; }
+    if (btn.dataset.act === 'complete') {
+      clearFormErrors(form);
+      const code = (form.elements.code.value || '').trim().toUpperCase();
+      const ownerOk = form.elements.ownerOk.checked;
+      const finderOk = form.elements.finderOk.checked;
+      let ok = true;
+      if (code !== h.id.toUpperCase()) { setFieldError(form, 'code', 'This handover ID does not match the QR.'); ok = false; }
+      if (!ownerOk || !finderOk) { toast('Both confirmations are required to complete the handover.', 'warn'); ok = false; }
+      if (!ok) return;
+      btn.disabled = true; btn.textContent = 'Completing…';
+      setTimeout(() => { completeHandover(h.id); modal.close(); openReceiptModal(h.id); }, 380);
+    }
+  });
+}
+
+function completeHandover(handoverId) {
+  const h = state.handovers.find((x) => x.id === handoverId);
+  if (!h || h.status === 'completed') return;
+  h.status = 'completed'; h.completedAt = Date.now();
+  persist.handovers();
+  const report = state.reports.find((r) => r.id === h.reportId);
+  if (report) { report.status = 'returned'; persist.reports(); }
+  const claim = state.claims.find((c) => c.id === h.claimId);
+  if (claim && claim.status !== 'approved') { claim.status = 'approved'; claim.decidedAt = claim.decidedAt || Date.now(); persist.claims(); }
+  pushNotification('Handover ' + h.id + ' completed — "' + h.itemName + '" was successfully returned ✅', 'success');
+  toast('Handover verified & completed ✅', 'success');
+  refreshAll();
+}
+
+function openReceiptModal(handoverId) {
+  const h = state.handovers.find((x) => x.id === handoverId);
+  if (!h) { toast('Handover not found.', 'error'); return; }
+  const body =
+    '<div class="receipt">' +
+      '<div class="receipt-check">✅</div>' +
+      '<h3>Successfully Returned</h3>' +
+      '<p class="hint">Verified handover receipt</p>' +
+      '<div class="receipt-rows">' +
+        '<div><span>Handover ID</span><strong>' + escapeHtml(h.id) + '</strong></div>' +
+        '<div><span>Item</span><strong>' + escapeHtml(h.itemName) + '</strong></div>' +
+        '<div><span>Report</span><strong>' + escapeHtml(h.reportId) + '</strong></div>' +
+        '<div><span>Owner</span><strong>' + escapeHtml(h.ownerName) + '</strong></div>' +
+        '<div><span>Finder</span><strong>' + escapeHtml(h.finderName) + '</strong></div>' +
+        '<div><span>Completed</span><strong>' + fmtDateTime(h.completedAt) + '</strong></div>' +
+      '</div>' +
+      '<p class="hint" style="margin-top:14px">Keep this receipt as proof that the item was returned through Findora.</p>' +
+    '</div>';
+  const footer =
+    '<button class="btn btn-outline" data-act="copy-receipt">📋 Copy receipt</button>' +
+    '<button class="btn btn-primary" data-act="done">Done</button>';
+  const modal = openModal({ title: '🧾 Handover receipt', body, footer });
+  modal.el.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    if (btn.dataset.act === 'done') { modal.close(); return; }
+    if (btn.dataset.act === 'copy-receipt') {
+      const text = 'FINDORA HANDOVER RECEIPT\nHandover ID: ' + h.id + '\nItem: ' + h.itemName +
+        '\nReport: ' + h.reportId + '\nOwner: ' + h.ownerName + '\nFinder: ' + h.finderName +
+        '\nCompleted: ' + fmtDateTime(h.completedAt) + '\nStatus: Successfully Returned';
+      copyToClipboard(text);
+    }
+  });
+}
+
+function showHandoverLookup(handoverId) {
+  const container = $('#verifyHandoverResult');
+  const clean = String(handoverId || '').trim().toUpperCase();
+  if (!clean) { container.innerHTML = '<p class="hint">Please enter a handover ID.</p>'; return; }
+  const h = state.handovers.find((x) => x.id.toUpperCase() === clean);
+  if (!h) {
+    container.innerHTML = '<div class="empty" style="padding:24px"><span class="emoji">🔍</span><h4>No handover found</h4>' +
+      '<p>We could not find a handover with the ID “' + escapeHtml(clean) + '”.</p></div>';
+    return;
+  }
+  container.innerHTML = '<div class="handover-card" style="margin:0">' +
+    '<div class="hc-head"><div><strong>' + escapeHtml(h.itemName) + '</strong><p class="rid">' + escapeHtml(h.id) + '</p></div>' +
+      (h.status === 'completed' ? '<span class="chip chip-returned">Returned ✅</span>' : '<span class="chip chip-pending">Awaiting handover</span>') + '</div>' +
+    '<div class="hc-body">' +
+      '<p><span class="muted">Owner</span> ' + escapeHtml(h.ownerName) + '</p>' +
+      '<p><span class="muted">Finder</span> ' + escapeHtml(h.finderName) + '</p></div>' +
+    '<div class="hc-foot">' +
+      (h.status === 'completed'
+        ? '<button class="btn btn-sm btn-outline" data-action="view-receipt" data-id="' + escapeHtml(h.id) + '">🧾 View receipt</button>'
+        : '<button class="btn btn-sm btn-primary" data-action="open-handover" data-id="' + escapeHtml(h.id) + '">🔐 Verify &amp; complete</button>') +
+    '</div></div>';
+}
+
+const imageState = { lost: null, found: null };
+
+function compressImage(file, maxSize = 820, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read the file.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('That file is not a valid image.'));
+      img.onload = () => {
+        try {
+          const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        } catch (err) { reject(err); }
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function setupImageUpload(prefix) {
+  const input = $('#' + prefix + 'Image');
+  const preview = $('#' + prefix + 'Preview');
+  if (!input || !preview) return;
+  input.addEventListener('change', async () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { toast('Only image files (JPG, PNG, WEBP) are allowed.', 'error'); input.value = ''; return; }
+    if (file.size > 3 * 1024 * 1024) { toast('That image is too large. Please choose one under 3 MB.', 'error'); input.value = ''; return; }
+    preview.innerHTML = '<span class="hint">Processing image…</span>';
+    try {
+      const dataUrl = await compressImage(file);
+      imageState[prefix] = dataUrl;
+      preview.innerHTML = '<img src="' + dataUrl + '" alt="Preview"><button type="button" class="chip-x">Remove</button>';
+    } catch (err) {
+      console.error(err);
+      imageState[prefix] = null; input.value = '';
+      preview.innerHTML = '<span class="hint">No image selected</span>';
+      toast('That image could not be read. Please try another file.', 'error');
+    }
+  });
+  preview.addEventListener('click', (e) => {
+    if (e.target.closest('.chip-x')) {
+      imageState[prefix] = null; input.value = '';
+      preview.innerHTML = '<span class="hint">No image selected</span>';
+    }
+  });
+}
+
+function setFieldError(form, fieldName, message) {
+  const errEl = form.querySelector('[data-err="' + fieldName + '"]');
+  const input = form.querySelector('[name="' + fieldName + '"]');
+  if (errEl) errEl.textContent = message || '';
+  if (input) input.classList.toggle('invalid', Boolean(message));
+}
+function clearFormErrors(form) {
+  $$('.err', form).forEach((el) => { el.textContent = ''; });
+  $$('.invalid', form).forEach((el) => el.classList.remove('invalid'));
+}
+function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+function handleReportSubmit(event, type) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const isLost = type === 'lost';
+  clearFormErrors(form);
+  const otherInput = $('#' + type + 'LocationOther');
+  const select = form.elements.itemLocation;
+  let location = select ? select.value : '';
+  if (location === '__other__') location = otherInput ? otherInput.value.trim() : '';
+  const data = {
+    name: form.elements.itemName.value.trim(),
+    category: form.elements.itemCategory.value,
+    color: form.elements.itemColor.value.trim(),
+    date: form.elements.itemDate.value,
+    location: location,
+    description: form.elements.itemDescription.value.trim(),
+    extra: form.elements.itemExtra.value.trim(),
+    contactName: form.elements.contactName.value.trim(),
+    contactEmail: form.elements.contactEmail.value.trim(),
+    contactPhone: form.elements.contactPhone.value.trim()
+  };
+  let valid = true;
+  if (data.name.length < 3) { setFieldError(form, 'itemName', 'Please enter a name of at least 3 characters.'); valid = false; }
+  if (!data.category) { setFieldError(form, 'itemCategory', 'Please select a category.'); valid = false; }
+  if (data.color.length < 2) { setFieldError(form, 'itemColor', 'Please enter the item colour.'); valid = false; }
+  if (!data.date) { setFieldError(form, 'itemDate', 'Please choose the date.'); valid = false; }
+  else if (data.date > todayIso()) { setFieldError(form, 'itemDate', 'The date cannot be in the future.'); valid = false; }
+  if (!data.location || data.location.length < 2) { setFieldError(form, 'itemLocation', 'Please choose or type a location.'); valid = false; }
+  if (data.description.length < 10) { setFieldError(form, 'itemDescription', 'Please describe the item (min. 10 characters).'); valid = false; }
+  if (data.contactName.length < 2) { setFieldError(form, 'contactName', 'Please enter your name.'); valid = false; }
+  if (!isValidEmail(data.contactEmail)) { setFieldError(form, 'contactEmail', 'Please enter a valid email address.'); valid = false; }
+  if (!valid) { toast('Please fix the highlighted fields before submitting.', 'error'); return; }
+  const submitBtn = form.querySelector('button[type="submit"]');
+  if (submitBtn.disabled) return;
+  const originalLabel = submitBtn.textContent;
+  submitBtn.disabled = true; submitBtn.textContent = 'Saving…';
+  setTimeout(() => {
+    const report = {
+      id: newId(isLost ? 'LST' : 'FND', state.reports),
+      type: isLost ? 'lost' : 'found',
+      name: data.name, category: data.category, color: data.color,
+      date: data.date, location: data.location,
+      description: data.description, extra: data.extra,
+      image: imageState[type] || '',
+      contact: { name: data.contactName, email: data.contactEmail, phone: data.contactPhone },
+      status: 'open', mine: true, createdAt: Date.now()
+    };
+    state.reports.push(report);
+    persist.reports();
+    computeMatches();
+    const related = state.matches.filter((m) => (m.lost.id === report.id || m.found.id === report.id) && m.score >= MIN_MATCH_SCORE);
+    pushNotification((isLost ? 'Lost' : 'Found') + ' report "' + report.name + '" submitted (' + report.id + ').', 'success');
+    if (related.length) pushNotification(related.length + ' possible match(es) found for "' + report.name + '".', 'warn');
+    toast('Report submitted successfully!', 'success');
+    form.reset(); clearFormErrors(form);
+    imageState[type] = null;
+    const preview = $('#' + type + 'Preview');
+    if (preview) preview.innerHTML = '<span class="hint">No image selected</span>';
+    if (otherInput) { otherInput.style.display = 'none'; otherInput.value = ''; }
+    submitBtn.disabled = false; submitBtn.textContent = originalLabel;
+    refreshAll();
+    const modal = openModal({
+      title: '🎉 Report submitted',
+      body:
+        '<p style="font-size:.89rem;color:var(--ink-2)">Your report has been saved and is now visible to other students.</p>' +
+        '<div class="kv" style="margin-top:14px">' +
+          '<dt>Report ID</dt><dd><strong>' + escapeHtml(report.id) + '</strong></dd>' +
+          '<dt>Item</dt><dd>' + escapeHtml(report.name) + '</dd>' +
+          '<dt>Location</dt><dd>' + escapeHtml(report.location) + '</dd>' +
+          '<dt>Possible matches</dt><dd>' + related.length + '</dd>' +
+        '</div>' +
+        (related.length
+          ? '<p style="font-size:.81rem;color:var(--warn);margin-top:14px">⚠️ ' + related.length + ' possible match(es) were found. A match score only indicates similarity — it does not prove ownership.</p>'
+          : '<p style="font-size:.81rem;color:var(--muted);margin-top:14px">No matches yet. Your report stays in the pool so future found reports can be compared against it.</p>'),
+      footer:
+        (related.length ? '<button class="btn btn-primary" data-go="matches">View matches</button>' : '<button class="btn btn-outline" data-go="browse">Browse items</button>') +
+        '<button class="btn btn-outline" data-go="close">Done</button>'
+    });
+    modal.el.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-go]');
+      if (!btn) return;
+      if (btn.dataset.go === 'close') { modal.close(); return; }
+      modal.close(); navigate(btn.dataset.go);
+    });
+  }, 420);
+}
+
+function openItemDetails(reportId) {
+  const report = state.reports.find((r) => r.id === reportId);
+  if (!report) { toast('That report could not be found.', 'error'); return; }
+  const related = state.matches.filter((m) => m.lost.id === report.id || m.found.id === report.id).slice(0, 5);
+  const handover = state.handovers.find((h) => h.reportId === report.id);
+  const matchesHtml = related.length
+    ? related.map((m) => {
+        const other = m.lost.id === report.id ? m.found : m.lost;
+        return '<div class="row" data-other="' + escapeHtml(other.id) + '" style="cursor:pointer">' +
+          '<div class="score-ring" style="--p:' + m.score + ';--ring:' + ringColor(m.score) + ';width:44px;height:44px">' +
+            '<span style="width:34px;height:34px;font-size:.7rem">' + m.score + '%</span></div>' +
+          '<div class="row-main"><strong>' + escapeHtml(other.name) + '</strong>' +
+            '<small>' + (other.type === 'lost' ? 'Lost' : 'Found') + ' · ' + escapeHtml(other.location) + ' · ' + fmtDate(other.date) + '</small></div>' +
+          '<div class="row-side"><span class="chip chip-open">Open</span></div></div>';
+      }).join('')
+    : '<p class="hint">No possible matches for this report yet.</p>';
+  const body =
+    '<div class="detail-hero">' +
+      '<div class="detail-img">' + (report.image ? '<img src="' + escapeHtml(report.image) + '" alt="' + escapeHtml(report.name) + '">' : (CATEGORY_ICON[report.category] || '📦')) + '</div>' +
+      '<div class="detail-info">' +
+        '<h4>' + escapeHtml(report.name) + '</h4>' +
+        '<span class="tag ' + (report.type === 'lost' ? 'tag-lost' : 'tag-found') + '" style="position:static;display:inline-block">' + (report.type === 'lost' ? 'LOST' : 'FOUND') + '</span> ' +
+        statusChip(report.status) +
+        '<dl class="kv">' +
+          '<dt>Report ID</dt><dd>' + escapeHtml(report.id) + '</dd>' +
+          '<dt>Category</dt><dd>' + escapeHtml(report.category) + '</dd>' +
+          '<dt>Colour</dt><dd>' + escapeHtml(report.color || '—') + '</dd>' +
+          '<dt>Location</dt><dd>' + escapeHtml(report.location) + '</dd>' +
+          '<dt>Date</dt><dd>' + fmtDate(report.date) + '</dd>' +
+          '<dt>Reported</dt><dd>' + timeAgo(report.createdAt || Date.now()) + '</dd>' +
+        '</dl></div></div>' +
+    '<div class="section-title">Description</div>' +
+    '<p style="font-size:.86rem;color:var(--ink-2)">' + escapeHtml(report.description) + '</p>' +
+    (report.extra ? '<div class="section-title">Additional information</div><p style="font-size:.86rem;color:var(--ink-2)">' + escapeHtml(report.extra) + '</p>' : '') +
+    '<div class="private-box">🔒 <strong>Contact details are private.</strong> Reporter contact information is never shown publicly. Use the claim process (or the Admin Demo panel) to get in touch.</div>' +
+    (handover
+      ? '<div class="section-title">Handover</div>' +
+        '<p style="font-size:.85rem;color:var(--ink-2)">Handover ID <strong>' + escapeHtml(handover.id) + '</strong> — ' +
+          (handover.status === 'completed' ? 'completed on ' + fmtDateTime(handover.completedAt) + ' ✅' : 'awaiting verification.') + '</p>'
+      : '') +
+    '<div class="section-title">Possible matching reports</div>' + matchesHtml +
+    '<p class="hint" style="margin-top:14px">ℹ️ Match scores indicate similarity only and do not prove ownership.</p>';
+  const footer =
+    (handover && handover.status === 'awaiting_handover' ? '<button class="btn btn-primary" data-act="handover" data-id="' + escapeHtml(handover.id) + '">🔐 Open handover</button>' : '') +
+    (handover && handover.status === 'completed' ? '<button class="btn btn-outline" data-act="receipt" data-id="' + escapeHtml(handover.id) + '">🧾 View receipt</button>' : '') +
+    (report.type === 'found' && report.status === 'open' ? '<button class="btn btn-primary" data-act="claim" data-id="' + escapeHtml(report.id) + '">🎫 Submit claim request</button>' : '') +
+    '<button class="btn btn-outline" data-act="close">Close</button>';
+  const modal = openModal({ title: 'Report details', body, footer, wide: true });
+  modal.el.addEventListener('click', (e) => {
+    const otherRow = e.target.closest('[data-other]');
+    if (otherRow) { modal.close(); openItemDetails(otherRow.dataset.other); return; }
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    if (btn.dataset.act === 'close') { modal.close(); return; }
+    if (btn.dataset.act === 'claim') { modal.close(); openClaimModal(btn.dataset.id); return; }
+    if (btn.dataset.act === 'handover') { modal.close(); openHandoverModal(btn.dataset.id); return; }
+    if (btn.dataset.act === 'receipt') { modal.close(); openReceiptModal(btn.dataset.id); }
+  });
+}
+
+function openMatchDetails(lostId, foundId) {
+  const lost = state.reports.find((r) => r.id === lostId);
+  const found = state.reports.find((r) => r.id === foundId);
+  if (!lost || !found) { toast('That match could not be found.', 'error'); return; }
+  const scored = scorePair(lost, found);
+  const reasons = scored.reasons.length ? scored.reasons.map((r) => '<div class="note-line yes">✔ ' + escapeHtml(r) + '</div>').join('') : '<div class="note-line">No strong similarities detected.</div>';
+  const diffs = scored.differences.length ? scored.differences.map((d) => '<div class="note-line no">✖ ' + escapeHtml(d) + '</div>').join('') : '';
+  const breakdown = scored.parts.map((p) =>
+    '<div style="display:flex;justify-content:space-between;font-size:.79rem;padding:5px 0;border-bottom:1px solid var(--line)">' +
+      '<span>' + escapeHtml(p.label) + ' <span class="hint">(' + p.weight + '%)</span></span><strong>' + Math.round(p.sim * 100) + '%</strong></div>'
+  ).join('');
+  const body =
+    '<div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">' +
+      '<div class="score-ring" style="--p:' + scored.score + ';--ring:' + ringColor(scored.score) + '"><span>' + scored.score + '%</span></div>' +
+      '<div><strong style="font-size:1rem">Similarity score</strong><p class="hint">Weighted combination of name, category, colour, location, date and description.</p></div>' +
+    '</div>' +
+    '<div class="match-cols">' +
+      '<div class="match-col"><h5>📌 Lost report</h5><p><strong>' + escapeHtml(lost.name) + '</strong></p>' +
+        '<p>' + escapeHtml(lost.category) + ' · ' + escapeHtml(lost.color || '—') + '</p>' +
+        '<p>📍 ' + escapeHtml(lost.location) + '</p><p>🗓️ ' + fmtDate(lost.date) + '</p>' +
+        '<p class="rid">' + escapeHtml(lost.id) + '</p>' +
+        '<p style="margin-top:8px;font-size:.79rem">' + escapeHtml(lost.description) + '</p></div>' +
+      '<div class="match-col"><h5>📦 Found report</h5><p><strong>' + escapeHtml(found.name) + '</strong></p>' +
+        '<p>' + escapeHtml(found.category) + ' · ' + escapeHtml(found.color || '—') + '</p>' +
+        '<p>📍 ' + escapeHtml(found.location) + '</p><p>🗓️ ' + fmtDate(found.date) + '</p>' +
+        '<p class="rid">' + escapeHtml(found.id) + '</p>' +
+        '<p style="margin-top:8px;font-size:.79rem">' + escapeHtml(found.description) + '</p></div>' +
+    '</div>' +
+    '<div class="section-title">Why these reports match</div><div class="match-notes">' + reasons + diffs + '</div>' +
+    '<div class="section-title">Score breakdown</div>' + breakdown +
+    '<p class="hint" style="margin-top:14px">ℹ️ This score indicates <strong>similarity only</strong>. It does not prove ownership — claims are reviewed before hand-over.</p>';
+  const footer =
+    (found.status === 'open' ? '<button class="btn btn-primary" data-act="claim" data-id="' + escapeHtml(found.id) + '">🎫 Claim this item</button>' : '') +
+    '<button class="btn btn-outline" data-act="close">Close</button>';
+  const modal = openModal({ title: 'Match details', body, footer, wide: true });
+  modal.el.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    if (btn.dataset.act === 'close') { modal.close(); return; }
+    if (btn.dataset.act === 'claim') { modal.close(); openClaimModal(btn.dataset.id); }
+  });
+}
+
+function openClaimModal(reportId) {
+  const report = state.reports.find((r) => r.id === reportId);
+  if (!report) { toast('That report could not be found.', 'error'); return; }
+  if (report.type !== 'found') { toast('Claims can only be submitted for found items.', 'error'); return; }
+  if (report.status !== 'open') { toast('This item is no longer open for claims.', 'warn'); return; }
+  const body =
+    '<p class="hint" style="margin-bottom:14px">Claiming: <strong>' + escapeHtml(report.name) + '</strong> <span class="rid">(' + escapeHtml(report.id) + ')</span></p>' +
+    '<form id="claimForm" novalidate autocomplete="off"><div class="form-grid">' +
+      '<div class="field"><label for="claimName">Your full name <span class="req">*</span></label>' +
+        '<input id="claimName" name="claimantName" type="text" maxlength="60" required><small class="err" data-err="claimantName"></small></div>' +
+      '<div class="field"><label for="claimStudentId">Student ID / college ID <span class="req">*</span></label>' +
+        '<input id="claimStudentId" name="studentId" type="text" maxlength="30" placeholder="e.g. CS21B1043" required><small class="err" data-err="studentId"></small></div>' +
+      '<div class="field full"><label for="claimReason">Why does this item belong to you? <span class="req">*</span></label>' +
+        '<textarea id="claimReason" name="reason" maxlength="400" placeholder="Explain when and where you lost it." required></textarea><small class="err" data-err="reason"></small></div>' +
+      '<div class="field full"><label for="claimVerification">Private ownership verification <span class="req">*</span></label>' +
+        '<textarea id="claimVerification" name="verification" maxlength="400" placeholder="Details only the real owner would know (marks, contents, engraving…)." required></textarea><small class="err" data-err="verification"></small></div>' +
+    '</div>' +
+    '<p class="hint" style="margin-top:12px">🔒 Verification details are private — they are never shown publicly, only to the person reviewing the claim.</p></form>';
+  const footer =
+    '<button class="btn btn-outline" data-act="cancel">Cancel</button>' +
+    '<button class="btn btn-primary" data-act="submit">Submit claim request</button>';
+  const modal = openModal({ title: '🎫 Claim request', body, footer });
+  const form = $('#claimForm', modal.el);
+  modal.el.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    if (btn.dataset.act === 'cancel') { modal.close(); return; }
+    if (btn.dataset.act === 'submit') {
+      clearFormErrors(form);
+      const claimantName = form.elements.claimantName.value.trim();
+      const studentId = form.elements.studentId.value.trim();
+      const reason = form.elements.reason.value.trim();
+      const verification = form.elements.verification.value.trim();
+      let valid = true;
+      if (claimantName.length < 2) { setFieldError(form, 'claimantName', 'Please enter your full name.'); valid = false; }
+      if (studentId.length < 3) { setFieldError(form, 'studentId', 'Please enter your student ID.'); valid = false; }
+      if (reason.length < 10) { setFieldError(form, 'reason', 'Please give a short reason (min. 10 characters).'); valid = false; }
+      if (verification.length < 10) { setFieldError(form, 'verification', 'Please add verification details (min. 10 characters).'); valid = false; }
+      if (!valid) { toast('Please complete all required claim fields.', 'error'); return; }
+      if (btn.disabled) return;
+      btn.disabled = true; btn.textContent = 'Submitting…';
+      setTimeout(() => {
+        const claim = {
+          id: newId('CLM', state.claims), reportId: report.id,
+          claimantName, studentId, reason, verification,
+          status: 'pending', createdAt: Date.now(), mine: true
+        };
+        state.claims.push(claim);
+        persist.claims();
+        pushNotification('Claim ' + claim.id + ' submitted for "' + report.name + '".', 'success');
+        toast('Claim submitted! Save your claim ID to track it.', 'success');
+        modal.close(); refreshAll();
+        const successModal = openModal({
+          title: '✅ Claim submitted',
+          body:
+            '<p style="font-size:.89rem;color:var(--ink-2)">Your claim request is now <strong>pending review</strong>.</p>' +
+            '<div class="kv" style="margin-top:14px">' +
+              '<dt>Claim ID</dt><dd><strong>' + escapeHtml(claim.id) + '</strong></dd>' +
+              '<dt>Item</dt><dd>' + escapeHtml(report.name) + '</dd>' +
+              '<dt>Report ID</dt><dd>' + escapeHtml(report.id) + '</dd>' +
+            '</div>' +
+            '<p class="hint" style="margin-top:14px">Once approved, a unique handover QR will be issued for the return.</p>',
+          footer:
+            '<button class="btn btn-outline" data-act="copy">📋 Copy claim ID</button>' +
+            '<button class="btn btn-primary" data-act="track">Track claim</button>'
+        });
+        successModal.el.addEventListener('click', (e2) => {
+          const b = e2.target.closest('[data-act]');
+          if (!b) return;
+          if (b.dataset.act === 'copy') copyToClipboard(claim.id);
+          else if (b.dataset.act === 'track') {
+            successModal.close(); navigate('track-claim');
+            $('#trackInput').value = claim.id; showTrackResult(claim.id);
+          }
+        });
+      }, 380);
+    }
+  });
+}
+
+function copyToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard.', 'success')).catch(() => fallbackCopy(text));
+  } else { fallbackCopy(text); }
+  function fallbackCopy(value) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = value; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+      toast('Copied to clipboard.', 'success');
+    } catch (err) { toast('Could not copy — please select the text manually.', 'error'); }
+  }
+}
+
+function showTrackResult(claimId) {
+  const container = $('#trackResult');
+  const clean = String(claimId || '').trim().toUpperCase();
+  if (!clean) { container.innerHTML = '<p class="hint">Please enter a claim ID.</p>'; return; }
+  const claim = state.claims.find((c) => c.id.toUpperCase() === clean);
+  if (!claim) {
+    container.innerHTML = '<div class="empty" style="padding:26px"><span class="emoji">🔍</span><h4>No claim found</h4>' +
+      '<p>We could not find a claim with the ID “' + escapeHtml(clean) + '”. Please check and try again.</p></div>';
+    return;
+  }
+  container.innerHTML = renderClaimStatus(claim);
+}
+
+async function decideClaim(claimId, decision) {
+  const claim = state.claims.find((c) => c.id === claimId);
+  if (!claim) { toast('Claim not found.', 'error'); return; }
+  const ok = await confirmDialog({
+    title: (decision === 'approved' ? 'Approve' : 'Reject') + ' this claim?',
+    message: decision === 'approved'
+      ? 'Approving issues a unique handover QR. The item stays open until the QR is verified at handover.'
+      : 'Rejecting closes this claim request. The item stays open for other claims.',
+    confirmText: decision === 'approved' ? 'Approve claim' : 'Reject claim',
+    danger: decision === 'rejected'
+  });
+  if (!ok) return;
+  claim.status = decision;
+  claim.decidedAt = Date.now();
+  persist.claims();
+  const report = state.reports.find((r) => r.id === claim.reportId);
+  if (decision === 'approved' && report && report.status !== 'returned') {
+    report.status = 'claimed'; persist.reports();
+    const h = createHandover(report, claim);
+    pushNotification('Handover QR ' + h.id + ' issued for "' + report.name + '".', 'success');
+    toast('Claim approved — handover QR issued.', 'success');
+  } else if (decision === 'rejected') {
+    toast('Claim rejected.', 'warn');
+    pushNotification('Claim ' + claim.id + ' was rejected.', 'error');
+  }
+  refreshAll();
+}
+
+function openClaimDetails(claimId) {
+  const claim = state.claims.find((c) => c.id === claimId);
+  if (!claim) { toast('Claim not found.', 'error'); return; }
+  const report = state.reports.find((r) => r.id === claim.reportId);
+  const handover = state.handovers.find((h) => h.claimId === claim.id);
+  const body =
+    '<div class="card-head"><h3 style="font-size:.95rem">🎫 ' + escapeHtml(claim.id) + '</h3>' + statusChip(claim.status) + '</div>' +
+    '<dl class="kv">' +
+      '<dt>Item</dt><dd>' + escapeHtml(report ? report.name : 'Report removed') + '</dd>' +
+      '<dt>Report ID</dt><dd>' + escapeHtml(claim.reportId) + '</dd>' +
+      '<dt>Claimant</dt><dd>' + escapeHtml(claim.claimantName) + '</dd>' +
+      '<dt>Student ID</dt><dd>' + escapeHtml(claim.studentId) + '</dd>' +
+      '<dt>Submitted</dt><dd>' + timeAgo(claim.createdAt) + '</dd>' +
+      (claim.decidedAt ? '<dt>Decided</dt><dd>' + timeAgo(claim.decidedAt) + '</dd>' : '') +
+    '</dl>' +
+    '<div class="section-title">Reason for claiming</div>' +
+    '<p style="font-size:.85rem;color:var(--ink-2)">' + escapeHtml(claim.reason) + '</p>' +
+    '<div class="section-title">Private ownership verification</div>' +
+    '<p style="font-size:.85rem;color:var(--ink-2)">' + escapeHtml(claim.verification) + '</p>' +
+    '<div class="private-box">🔒 This verification information is private and must never be shown publicly.</div>' +
+    (handover
+      ? '<div class="private-box" style="background:#f5f3ff;border-color:#d8ccff;color:#5b21b6">🔐 Handover ' + escapeHtml(handover.id) + ' — ' +
+        (handover.status === 'completed' ? 'completed ' + fmtDateTime(handover.completedAt) : 'awaiting verification') + '</div>'
+      : '');
+  const footer =
+    (claim.status === 'pending' ? '<button class="btn btn-ok" data-act="approve">Approve</button><button class="btn btn-danger" data-act="reject">Reject</button>' : '') +
+    (handover && handover.status === 'awaiting_handover' ? '<button class="btn btn-primary" data-act="handover">🔐 Open handover</button>' : '') +
+    '<button class="btn btn-outline" data-act="close">Close</button>';
+  const modal = openModal({ title: 'Claim details', body, footer });
+  modal.el.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    if (btn.dataset.act === 'close') { modal.close(); return; }
+    if (btn.dataset.act === 'handover') { modal.close(); openHandoverModal(handover.id); return; }
+    modal.close();
+    decideClaim(claim.id, btn.dataset.act === 'approve' ? 'approved' : 'rejected');
+  });
+}
+
+function openReportClaims(reportId) {
+  const report = state.reports.find((r) => r.id === reportId);
+  if (!report) { toast('Report not found.', 'error'); return; }
+  const claims = state.claims.filter((c) => c.reportId === reportId);
+  const body = claims.length
+    ? claims.map((c) =>
+        '<div class="row" data-claim="' + escapeHtml(c.id) + '" style="cursor:pointer;margin-bottom:8px">' +
+          '<div class="row-thumb">🎫</div>' +
+          '<div class="row-main"><strong>' + escapeHtml(c.claimantName) + ' · ' + escapeHtml(c.id) + '</strong>' +
+            '<small>' + timeAgo(c.createdAt) + '</small></div>' +
+          '<div class="row-side">' + statusChip(c.status) + '</div></div>').join('')
+    : '<p class="hint">No claim requests for this report yet.</p>';
+  const modal = openModal({ title: 'Claims for “' + report.name + '”', body, footer: '<button class="btn btn-outline" data-act="close">Close</button>' });
+  modal.el.addEventListener('click', (e) => {
+    const row = e.target.closest('[data-claim]');
+    if (row) { modal.close(); openClaimDetails(row.dataset.claim); return; }
+    if (e.target.closest('[data-act="close"]')) modal.close();
+  });
+}
+
+function openEditReport(reportId) {
+  const report = state.reports.find((r) => r.id === reportId);
+  if (!report) { toast('Report not found.', 'error'); return; }
+  const catOpts = CATEGORIES.map((c) => '<option value="' + escapeHtml(c) + '"' + (c === report.category ? ' selected' : '') + '>' + escapeHtml(c) + '</option>').join('');
+  const body =
+    '<form id="editForm" novalidate autocomplete="off"><div class="form-grid">' +
+      '<div class="field"><label>Item name</label><input name="itemName" type="text" maxlength="80" value="' + escapeHtml(report.name) + '"><small class="err" data-err="itemName"></small></div>' +
+      '<div class="field"><label>Category</label><select name="itemCategory">' + catOpts + '</select></div>' +
+      '<div class="field"><label>Colour</label><input name="itemColor" type="text" maxlength="30" value="' + escapeHtml(report.color || '') + '"></div>' +
+      '<div class="field"><label>Date</label><input name="itemDate" type="date" value="' + escapeHtml(report.date) + '"></div>' +
+      '<div class="field full"><label>Location</label><input name="itemLocation" type="text" list="locationList" maxlength="80" value="' + escapeHtml(report.location) + '"></div>' +
+      '<div class="field full"><label>Description</label><textarea name="itemDescription" maxlength="500">' + escapeHtml(report.description) + '</textarea></div>' +
+    '</div></form>';
+  const modal = openModal({
+    title: '✏️ Edit report', body,
+    footer: '<button class="btn btn-outline" data-act="cancel">Cancel</button><button class="btn btn-primary" data-act="save">Save changes</button>'
+  });
+  const form = $('#editForm', modal.el);
+  modal.el.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    if (btn.dataset.act === 'cancel') { modal.close(); return; }
+    if (btn.dataset.act === 'save') {
+      const name = form.elements.itemName.value.trim();
+      if (name.length < 3) { setFieldError(form, 'itemName', 'Item name must be at least 3 characters.'); toast('Please enter a valid item name.', 'error'); return; }
+      report.name = name;
+      report.category = form.elements.itemCategory.value;
+      report.color = form.elements.itemColor.value.trim();
+      report.date = form.elements.itemDate.value || report.date;
+      report.location = form.elements.itemLocation.value.trim() || report.location;
+      report.description = form.elements.itemDescription.value.trim() || report.description;
+      persist.reports(); computeMatches();
+      modal.close(); refreshAll();
+      toast('Report updated.', 'success');
+      pushNotification('Report ' + report.id + ' was updated.', 'info');
+    }
+  });
+}
+
+async function deleteReport(reportId) {
+  const report = state.reports.find((r) => r.id === reportId);
+  if (!report) { toast('Report not found.', 'error'); return; }
+  const ok = await confirmDialog({
+    title: 'Delete this report?',
+    message: '“' + report.name + '” (' + report.id + ') will be removed from all public listings. This cannot be undone.',
+    confirmText: 'Delete report', danger: true
+  });
+  if (!ok) return;
+  report.status = 'removed';
+  persist.reports(); refreshAll();
+  toast('Report removed.', 'success');
+  pushNotification('Report ' + report.id + ' was removed.', 'warn');
+}
+
+async function markReturned(reportId) {
+  const report = state.reports.find((r) => r.id === reportId);
+  if (!report) { toast('Report not found.', 'error'); return; }
+  const ok = await confirmDialog({
+    title: 'Mark as returned?',
+    message: '“' + report.name + '” will be marked as successfully returned. Any open handover for this item will also be closed.',
+    confirmText: 'Yes, mark returned'
+  });
+  if (!ok) return;
+  report.status = 'returned';
+  persist.reports();
+  let closedHandover = false;
+  state.handovers.forEach((h) => {
+    if (h.reportId === report.id && h.status === 'awaiting_handover') {
+      h.status = 'completed'; h.completedAt = Date.now(); closedHandover = true;
+    }
+  });
+  if (closedHandover) persist.handovers();
+  refreshAll();
+  toast('Item marked as returned. 🎉', 'success');
+  pushNotification('“' + report.name + '” was marked as returned.', 'success');
+}
+
+function handleAction(action, el) {
+  const id = el.dataset.id;
+  switch (action) {
+    case 'view-item': openItemDetails(id); break;
+    case 'claim': openClaimModal(id); break;
+    case 'open-match': openMatchDetails(el.dataset.lost, el.dataset.found); break;
+    case 'edit-report': openEditReport(id); break;
+    case 'delete-report': deleteReport(id); break;
+    case 'mark-returned': markReturned(id); break;
+    case 'view-report-claims': openReportClaims(id); break;
+    case 'approve-claim': decideClaim(id, 'approved'); break;
+    case 'reject-claim': decideClaim(id, 'rejected'); break;
+    case 'view-claim': openClaimDetails(id); break;
+    case 'track-claim-id': navigate('track-claim'); $('#trackInput').value = id; showTrackResult(id); break;
+    case 'open-handover':
+    case 'show-handover-qr': openHandoverModal(id); break;
+    case 'view-receipt': openReceiptModal(id); break;
+    default: break;
+  }
+}
+
+function bindEvents() {
+  document.addEventListener('click', (e) => {
+    const navBtn = e.target.closest('[data-view]');
+    if (navBtn) { e.preventDefault(); navigate(navBtn.dataset.view); return; }
+    const actionBtn = e.target.closest('[data-action]');
+    if (actionBtn) { e.preventDefault(); handleAction(actionBtn.dataset.action, actionBtn); }
+  });
+  $('#menuBtn').addEventListener('click', openSidebar);
+  $('#scrim').addEventListener('click', closeSidebar);
+  $('#notifBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const panel = $('#notifPanel');
+    const isOpen = panel.classList.toggle('open');
+    if (isOpen) {
+      state.notifs.forEach((n) => { n.read = true; });
+      persist.notifs(); renderNotifications();
+      panel.classList.add('open');
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const panel = $('#notifPanel');
+    if (!panel.classList.contains('open')) return;
+    if (e.target.closest('#notifPanel') || e.target.closest('#notifBtn')) return;
+    panel.classList.remove('open');
+  });
+  $('#resetDemoBtn').addEventListener('click', async () => {
+    const ok = await confirmDialog({
+      title: 'Reset demo data?',
+      message: 'All reports, claims, handovers and notifications stored in this browser will be deleted and replaced with fresh ITM Gwalior sample data.',
+      confirmText: 'Reset everything', danger: true
+    });
+    if (ok) resetDemoData();
+  });
+  $('#lostForm').addEventListener('submit', (e) => handleReportSubmit(e, 'lost'));
+  $('#foundForm').addEventListener('submit', (e) => handleReportSubmit(e, 'found'));
+  ['lost', 'found'].forEach((type) => {
+    $('#' + type + 'Form').addEventListener('reset', () => {
+      setTimeout(() => {
+        imageState[type] = null;
+        $('#' + type + 'Preview').innerHTML = '<span class="hint">No image selected</span>';
+        const other = $('#' + type + 'LocationOther');
+        if (other) { other.style.display = 'none'; other.value = ''; }
+        clearFormErrors($('#' + type + 'Form'));
+      }, 0);
+    });
+    const sel = $('#' + type + 'Location');
+    const other = $('#' + type + 'LocationOther');
+    if (sel && other) {
+      sel.addEventListener('change', () => {
+        const isOther = sel.value === '__other__';
+        other.style.display = isOther ? '' : 'none';
+        if (isOther) other.focus(); else other.value = '';
+      });
+    }
+  });
+  const b = {
+    search: $('#browseSearch'), category: $('#browseCategory'),
+    type: $('#browseType'), location: $('#browseLocation'),
+    sort: $('#browseSort'), minMatch: $('#browseMinMatch')
+  };
+  b.search.addEventListener('input', (e) => { browseFilters.q = e.target.value; renderBrowse(); });
+  b.category.addEventListener('change', (e) => { browseFilters.category = e.target.value; renderBrowse(); });
+  b.type.addEventListener('change', (e) => { browseFilters.type = e.target.value; renderBrowse(); });
+  b.location.addEventListener('change', (e) => { browseFilters.location = e.target.value; renderBrowse(); });
+  b.sort.addEventListener('change', (e) => { browseFilters.sort = e.target.value; renderBrowse(); });
+  b.minMatch.addEventListener('change', (e) => { browseFilters.minMatch = Number(e.target.value); renderBrowse(); });
+  $('#matchThreshold').addEventListener('input', (e) => {
+    state.matchThreshold = Number(e.target.value); renderMatches();
+  });
+  $('#matchCategory').addEventListener('change', (e) => {
+    state.matchCategoryFilter = e.target.value; renderMatches();
+  });
+  $('#trackForm').addEventListener('submit', (e) => {
+    e.preventDefault(); showTrackResult($('#trackInput').value);
+  });
+  $('#verifyHandoverForm').addEventListener('submit', (e) => {
+    e.preventDefault(); showHandoverLookup($('#verifyHandoverInput').value);
+  });
+  populateFilterOptions();
+}
+
+function populateFilterOptions() {
+  [$('#browseCategory'), $('#matchCategory')].forEach((select) => {
+    if (!select) return;
+    const cur = select.value;
+    select.innerHTML = '<option value="">All categories</option>' +
+      CATEGORIES.map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join('');
+    select.value = cur;
+  });
+  const locSelect = $('#browseLocation');
+  if (locSelect) {
+    const cur = locSelect.value;
+    const used = Array.from(new Set(state.reports.filter((r) => r.status !== 'removed').map((r) => r.location))).filter(Boolean);
+    const all = Array.from(new Set([...CAMPUS_LOCATIONS, ...used])).sort();
+    locSelect.innerHTML = '<option value="">All locations</option>' +
+      all.map((l) => '<option value="' + escapeHtml(l) + '">' + escapeHtml(l) + '</option>').join('');
+    locSelect.value = cur;
+  }
+  ['#lostCategory', '#foundCategory'].forEach((sel) => {
+    const select = $(sel);
+    if (!select) return;
+    const cur = select.value;
+    select.innerHTML = '<option value="">Select a category…</option>' +
+      CATEGORIES.map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(CATEGORY_ICON[c] || '') + ' ' + escapeHtml(c) + '</option>').join('');
+    select.value = cur;
+  });
+  ['#lostLocation', '#foundLocation'].forEach((sel) => {
+    const select = $(sel);
+    if (!select) return;
+    const cur = select.value;
+    select.innerHTML = '<option value="">Select a location…</option>' +
+      CAMPUS_LOCATIONS.map((l) => '<option value="' + escapeHtml(l) + '">' + escapeHtml(l) + '</option>').join('') +
+      '<option value="__other__">Other (type your own)…</option>';
+    select.value = cur;
+  });
+  const dl = $('#locationList');
+  if (dl) dl.innerHTML = CAMPUS_LOCATIONS.map((l) => '<option value="' + escapeHtml(l) + '"></option>').join('');
+  ['#lostDate', '#foundDate'].forEach((sel) => {
+    const input = $(sel);
+    if (input) input.max = todayIso();
+  });
+}
+
+function init() {
+  try {
+    loadState();
+    let seeded = false;
+    try { seeded = localStorage.getItem(KEYS.seeded) === '1'; } catch (err) { seeded = false; }
+    if (!seeded) {
+      seedDemoData();
+      try { localStorage.setItem(KEYS.seeded, '1'); } catch (err) {}
+    } else if (!state.reports.length) {
+      seedDemoData();
+    }
+    computeMatches();
+    bindEvents();
+    setupImageUpload('lost');
+    setupImageUpload('found');
+    renderNotifications();
+    populateFilterOptions();
+    navigate('dashboard');
+    refreshAll();
+  } catch (err) {
+    console.error('[Findora] Initialisation error:', err);
+    toast('Something went wrong while loading. Try resetting the demo data.', 'error');
+  } finally {
+    const loader = $('#appLoader');
+    if (loader) {
+      setTimeout(() => loader.classList.add('hide'), 350);
+      setTimeout(() => loader.remove(), 900);
+    }
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
